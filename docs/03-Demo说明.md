@@ -11,7 +11,218 @@
 
 ---
 
-## 怎么看 Spark UI
+## d0 · ClassSource
+
+```bash
+./scripts/run.sh demos.d0.ClassSource
+```
+
+### 输出
+
+```
+[where] RDD           -> file:/.../spark-core_2.12-3.5.10.jar
+[where] SparkContext  -> file:/.../spark-core_2.12-3.5.10.jar
+[where] TaskContext   -> file:/.../spark-core_2.12-3.5.10.jar
+[where] --- java.class.path (前 5 项) ---
+[where]   /.../bg-jobs/sbt_xxx/job-1/target/xxx/spark-demos_2.12-0.1.0.jar
+[where]   /.../bg-jobs/sbt_xxx/target/xxx/scala-library.jar
+[where]   /.../bg-jobs/sbt_xxx/target/xxx/spark-core_2.12-3.5.10.jar
+```
+
+### 用途
+
+**断点命中不了、或改源码没效果时，先跑这个看 class 到底从哪来。**
+
+用 `run-local.sh` 跑时会变成：
+
+```
+[where] RDD -> file:/tmp/xxx/spark-core-LOCAL.jar     ← 本地源码生效
+```
+
+原理见 [断点调试指南第 6 节](02-断点调试指南.md#6-让改过的-spark-源码生效)。
+
+---
+
+## d1 · HelloSpark
+
+```bash
+./scripts/run.sh demos.d1.HelloSpark
+```
+
+### 输出
+
+```
+[d1] appId            = local-1796623807443
+[d1] defaultParallelism = 2   // local[2] -> 2
+[d1] 分区数            = 4      // parallelize 显式给了 4
+[d1] 血缘（Action 之前就能看到）:
+(4) MapPartitionsRDD[2] at filter at HelloSpark.scala:30 []
+ |  MapPartitionsRDD[1] at map at HelloSpark.scala:30 []
+ |  ParallelCollectionRDD[0] at parallelize at HelloSpark.scala:23 []
+[d1] sum = 3366.0
+```
+
+### 解读
+
+**① `defaultParallelism` 与「实际分区数」是两回事**
+
+- `defaultParallelism` = 2，来自 `local[2]` 的 total cores
+- 实际分区数 = 4，因为 `sc.parallelize(1 to 100, 4)` 显式指定了 4
+
+**② 窄依赖 1:1 继承父分区数**
+
+血缘里三个 RDD 的 `(4)` 完全一样 —— `map`/`filter` 生成的 `MapPartitionsRDD`
+直接复用父 RDD 的 `partitions`，并行度不受算子影响。
+
+**③ 血缘在 Action 之前就能看到**
+
+`toDebugString` 是 public 方法，且**不触发计算**（惰性）。
+
+**④ 血缘图的三种符号**
+
+| 符号 | 含义 |
+|---|---|
+| `(4)` | 该 RDD 的分区数 |
+| `\|` | 窄依赖 —— 父分区数据只流向一个子分区 |
+| `+` | 宽依赖（Shuffle）—— 父分区数据要重新分发 |
+| `[]` | 持久化信息（没 cache 时为空） |
+
+---
+
+---
+
+## d2 · StageSplitDemo
+
+```bash
+./scripts/run.sh demos.d2.StageSplitDemo
+```
+
+### 输出
+
+```
+[d2] A 分区数 = 4   // 窄依赖 1:1 继承父分区数
+[d2] >> Stage  0 提交 | sum at StageSplitDemo.scala:46 | taskNum= 4 | parents=
+[d2] << Stage  0 完成 | sum at StageSplitDemo.scala:46 |  171 ms
+[d2] A 结果   = 5096.0
+[d2] B 分区数 = 4
+[d2] >> Stage  1 提交 | map at StageSplitDemo.scala:49 | taskNum= 4 | parents=
+[d2] << Stage  1 完成 | map at StageSplitDemo.scala:49 |   52 ms
+[d2] >> Stage  2 提交 | sum at StageSplitDemo.scala:56 | taskNum= 4 | parents=1
+[d2] << Stage  2 完成 | sum at StageSplitDemo.scala:56 |   33 ms
+[d2] B 结果 = 100.0
+[d2] >> Stage  3 提交 | map at StageSplitDemo.scala:49 | taskNum= 4 | parents=
+[d2] << Stage  3 完成 | map at StageSplitDemo.scala:49 |   39 ms
+[d2] >> Stage  4 提交 | sum at StageSplitDemo.scala:62 | taskNum= 4 | parents=3
+[d2] << Stage  4 完成 | sum at StageSplitDemo.scala:62 |   16 ms
+[d2] C 结果 = 100.0
+[d2] 父 RDD 分区数         = 4
+[d2] sc.defaultParallelism = 2    // = total cores = 2
+[d2] reduceByKey 之后      = 4    // <- 上游分区数，不是 defaultParallelism
+[d2] repartition(7) 之后    = 7   // 显式指定，就是 7
+```
+
+### 三种算子链的 Stage 结构
+
+| 场景 | 算子链 | Stage | taskNum | parents |
+|---|---|---|---|---|
+| A | `map / filter / sum` | Stage 0 | 4 | 空 |
+| B | `map / reduceByKey` | Stage 1 (map) | 4 | 空 |
+| | | Stage 2 (sum) | 4 | **1** |
+| C | `map / groupByKey / mapValues` | Stage 3 (map) | 4 | 空 |
+| | | Stage 4 (sum) | 4 | **3** |
+
+### 解读
+
+**① Stage 的边界就是 Shuffle 边界**
+
+A 没有 ShuffleDependency → 只有 1 个 ResultStage。
+B/C 出现了 `ShuffleMapStage`，它一定排在 `ResultStage` 之前。
+
+**② `parents` 直接给出父 Stage id**
+
+`parents=1` / `parents=3` 就是「ShuffleMapStage 是 ResultStage 的父 Stage」的直接证据。
+
+**③ 窄依赖不额外切 Stage**
+
+C 场景里 `mapValues` 挂在 `groupByKey` 之上，是窄依赖（`|`），
+所以它**没有单独切 Stage**，被合并进了 Stage 4。
+
+**④ Shuffle 之后的分区数不一定是 `defaultParallelism`**
+
+实测 `defaultParallelism = 2`（total cores），但 `reduceByKey` 出来是 **4**。
+规则（`Partitioner.scala` 的 `defaultPartitioner`）：
+
+- 显式设了 `spark.default.parallelism` → 用它
+- 否则 → 取**上游 RDD 分区数的最大值**
+
+**⑤ 没触发 Action 就看不到 Stage**
+
+B/C 场景一开始只调 `toDebugString` 和 `getNumPartitions`，两者都**不触发计算**，
+所以一个 Stage 都没有。加上 `values.sum()` 之后才真正提交 Job。
+
+### 怎么观察 Stage
+
+用的是 `SparkListener`（public API），不是翻日志字符串：
+
+```scala
+sc.addSparkListener(new SparkListener {
+  override def onStageSubmitted(e: SparkListenerStageSubmitted): Unit = { ... }
+  override def onStageCompleted(e: SparkListenerStageCompleted): Unit = { ... }
+})
+```
+
+能直接拿到 `stageId`、`name`、`numTasks`、`parentIds`。
+注意 `sc.setLogLevel("INFO")` 改不动被 `log4j2.properties` 显式配置的 logger。
+
+---
+
+---
+
+## d3 · DebugTarget
+
+```bash
+./scripts/debug.sh demos.d3.DebugTarget
+```
+
+### 输出
+
+```
+[d3] ==== Driver 侧：准备构造 RDD ====
+[d3] ==== 下面这行是闭包，断点会停在闭包内 ====
+[d3] ==== Driver 侧：触发 Action ====
+[d3] partition=0 thread=Executor task launch worker for task 0.0 in stage 0.0 (TID 0)
+[d3] partition=1 thread=Executor task launch worker for task 1.0 in stage 0.0 (TID 1)
+[d3] partition=2 thread=Executor task launch worker for task 2.0 in stage 0.0 (TID 2)
+[d3] partition=3 thread=Executor task launch worker for task 3.0 in stage 0.0 (TID 3)
+[d3] sum = 310.0
+```
+
+### 解读
+
+**Task 跑在 Executor 的 worker 线程上，不在 Driver 主线程上。**
+
+线程名形如 `Executor task launch worker for task 0.0 in stage 0.0 (TID 0)`。
+搞清楚这件事，才知道断点该往哪下 —— Driver 侧的代码和 Executor 侧的代码
+在 `local` 模式下虽然是同一个 JVM，但**线程不同**。
+
+### 建议的断点位置
+
+| 断点位置 | 能看到什么 |
+|---|---|
+| 本文件闭包内 | 分区号 `idx`、执行线程名、该分区的实际数据 |
+| 本文件的 Action 处 | Driver 侧的 Task 调度现场 |
+| Spark 源码 `rdd/RDD.scala` 的 `map` | 怎么造出 `MapPartitionsRDD` |
+| Spark 源码 `executor/Executor.scala` 的 `class TaskRunner` | Task 的真正入口 |
+| Spark 源码 `scheduler/DAGScheduler.scala` 的 `handleJobSubmitted` | Stage 划分入口 |
+| Spark 源码 `scheduler/DAGScheduler.scala` 的 `getOrCreateParentStages` | 递归切 Stage 的地方 |
+
+前置条件与 attach 步骤见 [断点调试指南](02-断点调试指南.md)。
+
+---
+
+---
+
+## 附：怎么看 Spark UI
 
 demo 默认跑完就退出，UI 也就没了。两层原因：
 
@@ -112,206 +323,3 @@ $SPARK_DIST/bin/spark-shell --master 'local[2]'
 ```
 
 ---
-
-## d1 · HelloSpark
-
-```bash
-./scripts/run.sh demos.d1.HelloSpark
-```
-
-### 输出
-
-```
-[d1] appId            = local-1796623807443
-[d1] defaultParallelism = 2   // local[2] -> 2
-[d1] 分区数            = 4      // parallelize 显式给了 4
-[d1] 血缘（Action 之前就能看到）:
-(4) MapPartitionsRDD[2] at filter at HelloSpark.scala:30 []
- |  MapPartitionsRDD[1] at map at HelloSpark.scala:30 []
- |  ParallelCollectionRDD[0] at parallelize at HelloSpark.scala:23 []
-[d1] sum = 3366.0
-```
-
-### 解读
-
-**① `defaultParallelism` 与「实际分区数」是两回事**
-
-- `defaultParallelism` = 2，来自 `local[2]` 的 total cores
-- 实际分区数 = 4，因为 `sc.parallelize(1 to 100, 4)` 显式指定了 4
-
-**② 窄依赖 1:1 继承父分区数**
-
-血缘里三个 RDD 的 `(4)` 完全一样 —— `map`/`filter` 生成的 `MapPartitionsRDD`
-直接复用父 RDD 的 `partitions`，并行度不受算子影响。
-
-**③ 血缘在 Action 之前就能看到**
-
-`toDebugString` 是 public 方法，且**不触发计算**（惰性）。
-
-**④ 血缘图的三种符号**
-
-| 符号 | 含义 |
-|---|---|
-| `(4)` | 该 RDD 的分区数 |
-| `\|` | 窄依赖 —— 父分区数据只流向一个子分区 |
-| `+` | 宽依赖（Shuffle）—— 父分区数据要重新分发 |
-| `[]` | 持久化信息（没 cache 时为空） |
-
----
-
-## d2 · StageSplitDemo
-
-```bash
-./scripts/run.sh demos.d2.StageSplitDemo
-```
-
-### 输出
-
-```
-[d2] A 分区数 = 4   // 窄依赖 1:1 继承父分区数
-[d2] >> Stage  0 提交 | sum at StageSplitDemo.scala:46 | taskNum= 4 | parents=
-[d2] << Stage  0 完成 | sum at StageSplitDemo.scala:46 |  171 ms
-[d2] A 结果   = 5096.0
-[d2] B 分区数 = 4
-[d2] >> Stage  1 提交 | map at StageSplitDemo.scala:49 | taskNum= 4 | parents=
-[d2] << Stage  1 完成 | map at StageSplitDemo.scala:49 |   52 ms
-[d2] >> Stage  2 提交 | sum at StageSplitDemo.scala:56 | taskNum= 4 | parents=1
-[d2] << Stage  2 完成 | sum at StageSplitDemo.scala:56 |   33 ms
-[d2] B 结果 = 100.0
-[d2] >> Stage  3 提交 | map at StageSplitDemo.scala:49 | taskNum= 4 | parents=
-[d2] << Stage  3 完成 | map at StageSplitDemo.scala:49 |   39 ms
-[d2] >> Stage  4 提交 | sum at StageSplitDemo.scala:62 | taskNum= 4 | parents=3
-[d2] << Stage  4 完成 | sum at StageSplitDemo.scala:62 |   16 ms
-[d2] C 结果 = 100.0
-[d2] 父 RDD 分区数         = 4
-[d2] sc.defaultParallelism = 2    // = total cores = 2
-[d2] reduceByKey 之后      = 4    // <- 上游分区数，不是 defaultParallelism
-[d2] repartition(7) 之后    = 7   // 显式指定，就是 7
-```
-
-### 三种算子链的 Stage 结构
-
-| 场景 | 算子链 | Stage | taskNum | parents |
-|---|---|---|---|---|
-| A | `map / filter / sum` | Stage 0 | 4 | 空 |
-| B | `map / reduceByKey` | Stage 1 (map) | 4 | 空 |
-| | | Stage 2 (sum) | 4 | **1** |
-| C | `map / groupByKey / mapValues` | Stage 3 (map) | 4 | 空 |
-| | | Stage 4 (sum) | 4 | **3** |
-
-### 解读
-
-**① Stage 的边界就是 Shuffle 边界**
-
-A 没有 ShuffleDependency → 只有 1 个 ResultStage。
-B/C 出现了 `ShuffleMapStage`，它一定排在 `ResultStage` 之前。
-
-**② `parents` 直接给出父 Stage id**
-
-`parents=1` / `parents=3` 就是「ShuffleMapStage 是 ResultStage 的父 Stage」的直接证据。
-
-**③ 窄依赖不额外切 Stage**
-
-C 场景里 `mapValues` 挂在 `groupByKey` 之上，是窄依赖（`|`），
-所以它**没有单独切 Stage**，被合并进了 Stage 4。
-
-**④ Shuffle 之后的分区数不一定是 `defaultParallelism`**
-
-实测 `defaultParallelism = 2`（total cores），但 `reduceByKey` 出来是 **4**。
-规则（`Partitioner.scala` 的 `defaultPartitioner`）：
-
-- 显式设了 `spark.default.parallelism` → 用它
-- 否则 → 取**上游 RDD 分区数的最大值**
-
-**⑤ 没触发 Action 就看不到 Stage**
-
-B/C 场景一开始只调 `toDebugString` 和 `getNumPartitions`，两者都**不触发计算**，
-所以一个 Stage 都没有。加上 `values.sum()` 之后才真正提交 Job。
-
-### 怎么观察 Stage
-
-用的是 `SparkListener`（public API），不是翻日志字符串：
-
-```scala
-sc.addSparkListener(new SparkListener {
-  override def onStageSubmitted(e: SparkListenerStageSubmitted): Unit = { ... }
-  override def onStageCompleted(e: SparkListenerStageCompleted): Unit = { ... }
-})
-```
-
-能直接拿到 `stageId`、`name`、`numTasks`、`parentIds`。
-注意 `sc.setLogLevel("INFO")` 改不动被 `log4j2.properties` 显式配置的 logger。
-
----
-
-## d3 · DebugTarget
-
-```bash
-./scripts/debug.sh demos.d3.DebugTarget
-```
-
-### 输出
-
-```
-[d3] ==== Driver 侧：准备构造 RDD ====
-[d3] ==== 下面这行是闭包，断点会停在闭包内 ====
-[d3] ==== Driver 侧：触发 Action ====
-[d3] partition=0 thread=Executor task launch worker for task 0.0 in stage 0.0 (TID 0)
-[d3] partition=1 thread=Executor task launch worker for task 1.0 in stage 0.0 (TID 1)
-[d3] partition=2 thread=Executor task launch worker for task 2.0 in stage 0.0 (TID 2)
-[d3] partition=3 thread=Executor task launch worker for task 3.0 in stage 0.0 (TID 3)
-[d3] sum = 310.0
-```
-
-### 解读
-
-**Task 跑在 Executor 的 worker 线程上，不在 Driver 主线程上。**
-
-线程名形如 `Executor task launch worker for task 0.0 in stage 0.0 (TID 0)`。
-搞清楚这件事，才知道断点该往哪下 —— Driver 侧的代码和 Executor 侧的代码
-在 `local` 模式下虽然是同一个 JVM，但**线程不同**。
-
-### 建议的断点位置
-
-| 断点位置 | 能看到什么 |
-|---|---|
-| 本文件闭包内 | 分区号 `idx`、执行线程名、该分区的实际数据 |
-| 本文件的 Action 处 | Driver 侧的 Task 调度现场 |
-| Spark 源码 `rdd/RDD.scala` 的 `map` | 怎么造出 `MapPartitionsRDD` |
-| Spark 源码 `executor/Executor.scala` 的 `class TaskRunner` | Task 的真正入口 |
-| Spark 源码 `scheduler/DAGScheduler.scala` 的 `handleJobSubmitted` | Stage 划分入口 |
-| Spark 源码 `scheduler/DAGScheduler.scala` 的 `getOrCreateParentStages` | 递归切 Stage 的地方 |
-
-前置条件与 attach 步骤见 [断点调试指南](02-断点调试指南.md)。
-
----
-
-## d0 · ClassSource
-
-```bash
-./scripts/run.sh demos.d0.ClassSource
-```
-
-### 输出
-
-```
-[where] RDD           -> file:/.../spark-core_2.12-3.5.10.jar
-[where] SparkContext  -> file:/.../spark-core_2.12-3.5.10.jar
-[where] TaskContext   -> file:/.../spark-core_2.12-3.5.10.jar
-[where] --- java.class.path (前 5 项) ---
-[where]   /.../bg-jobs/sbt_xxx/job-1/target/xxx/spark-demos_2.12-0.1.0.jar
-[where]   /.../bg-jobs/sbt_xxx/target/xxx/scala-library.jar
-[where]   /.../bg-jobs/sbt_xxx/target/xxx/spark-core_2.12-3.5.10.jar
-```
-
-### 用途
-
-**断点命中不了、或改源码没效果时，先跑这个看 class 到底从哪来。**
-
-用 `run-local.sh` 跑时会变成：
-
-```
-[where] RDD -> file:/tmp/xxx/spark-core-LOCAL.jar     ← 本地源码生效
-```
-
-原理见 [断点调试指南第 6 节](02-断点调试指南.md#6-让改过的-spark-源码生效)。

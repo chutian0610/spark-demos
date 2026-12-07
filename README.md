@@ -70,6 +70,19 @@ sbt "runMain demos.d1.HelloSpark"
 
 每个 demo 的完整输出与结论解读见 **[Demo 说明](docs/03-Demo说明.md)**。
 
+## 四种跑法，怎么选
+
+| 场景 | 用什么 | 命令 |
+|---|---|---|
+| 日常跑一个 demo | sbt | `./scripts/run.sh demos.d1.HelloSpark` |
+| 留住 Spark UI 看 | sbt + `--keep-alive` | `./scripts/run.sh demos.d1.HelloSpark --keep-alive` |
+| 在 IDE 里改代码 + 下断点 | IDEA 运行配置 | 见 [IDEA 运行配置模板](ide/README.md) |
+| 改 Spark 源码看效果 | `run-local.sh` | `./scripts/run-local.sh /path/to/spark demos.d1.HelloSpark` |
+
+> **IDEA 里跑 demo 需要额外的 JVM 参数**（`--add-opens`），
+> Run Configuration 不读 `build.sbt` 的 `javaOptions` —— 详见
+> [断点调试指南](docs/02-断点调试指南.md)。
+
 ## 调试
 
 ```bash
@@ -79,12 +92,14 @@ sbt "runMain demos.d1.HelloSpark"
 JVM 会在 5005 端口等待调试器，在 IDE 里 attach 即可在 Spark 源码上下断点。
 前提是 IDE 能索引到 Spark 源码 —— [断点调试指南](docs/02-断点调试指南.md) 里有两种接入方式。
 
-想改一行 Spark 源码看效果：
+## 脚本
 
-```bash
-cd /path/to/spark && sbt core/package
-./scripts/run-local.sh /path/to/spark demos.d1.HelloSpark
-```
+| 脚本 | 作用 |
+|---|---|
+| `scripts/run.sh` | 跑一个 demo，可透传额外参数（如 `--keep-alive`） |
+| `scripts/debug.sh` | 同上，但带 JDWP 调试端口（`JDWP_PORT` 可改，默认 5005） |
+| `scripts/run-local.sh` | 用本地编译的 Spark 源码跑 demo |
+| `scripts/jvm-options.txt` | JVM 参数的唯一来源（`build.sbt` 与脚本共用） |
 
 ## 文档
 
