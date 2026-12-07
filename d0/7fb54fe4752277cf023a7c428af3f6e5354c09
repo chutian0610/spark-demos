@@ -1,0 +1,22 @@
+docs/03-Demo说明.md
+  s_c1206590c8dcae::t_320911a96fb1aa 55-57,59-60,63,68,70-88
+src/main/scala/demos/d1/HelloSpark.scala
+  s_c1206590c8dcae::t_80a2cdcda83327 8-10,27-35
+  s_c1206590c8dcae::t_658b44bc1f674e 24,36-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d07fb54fe4752277cf023a7c428af3f6e5354c09",
+  "prompts": {},
+  "sessions": {
+    "s_c1206590c8dcae": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "9147b13a-f3d2-4239-8a3f-9b8294990458",
+        "model": "user_custom_provider/minimax-m3.1-flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
