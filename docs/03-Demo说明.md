@@ -28,8 +28,49 @@ demo 默认跑完就退出，UI 也就没了。两层原因：
 open http://localhost:4040
 ```
 
-它在 `sc.stop()` 之前调用 `DemoKit.keepAliveIfRequested(args)`，
-用 `Thread.sleep` 把主线程挂住，UI 就能一直访问，Ctrl-C 结束。
+它会在 `sc.stop()` 之前调 `DemoKit.keepAliveIfRequested(args)`：
+起一个本地 HTTP 服务并把主线程挂在 `CountDownLatch` 上，直到收到关闭请求。
+
+### 两个端点
+
+| 端点 | 返回 | 用途 |
+|---|---|---|
+| `GET /health` | `200 ok` | 探活。脚本/CI 可以据此判断 demo 是否就绪 |
+| `GET /shutdown` | `200 shutting down` | 关闭。解除主线程阻塞，demo 走完 `sc.stop()` 正常收尾退出 |
+
+```bash
+$ curl -s http://localhost:4041/health
+ok
+$ curl -s http://localhost:4041/shutdown
+shutting down
+```
+
+端口默认 **4041**（4040 被 Spark UI 占了），可指定：
+
+```bash
+./scripts/run.sh demos.d1.HelloSpark --keep-alive=4042
+```
+
+### 两个实现细节
+
+**① HTTP 线程池必须是 daemon 线程**
+
+用 `Executors.newSingleThreadExecutor()` 默认建的是**非 daemon** 线程，
+它会一直撑着 JVM —— 结果是 `/shutdown` 调了、UI 也关了，但进程不退出。
+所以显式设了 `setDaemon(true)`，并在收尾时 `executor.shutdownNow()`。
+
+**② 用 JDK 自带的 `com.sun.net.httpserver`**
+
+零额外依赖。它在 `jdk.httpserver` 模块里，该模块 `exports com.sun.net.httpserver`，
+所以 classpath 应用直接能用，**不需要 `--add-modules`**。
+
+### 不想用 HTTP 的话
+
+发行版的 `spark-shell` 也不退出，UI 同样是常驻的，适合随手试算子：
+
+```bash
+$SPARK_DIST/bin/spark-shell --master 'local[2]'
+```
 
 ### 用 REST API 拿数据，比翻 HTML 页面方便
 

@@ -37,12 +37,21 @@ cd spark-demos
 ./scripts/run.sh demos.d2.StageSplitDemo     # 跑别的 demo
 ```
 
-想看 Spark UI 就加 `--keep-alive`（跑完不退出，UI 常驻，Ctrl-C 结束）：
+想看 Spark UI 就加 `--keep-alive`（跑完不退出，UI 常驻）：
 
 ```bash
 ./scripts/run.sh demos.d1.HelloSpark --keep-alive
 open http://localhost:4040
 ```
+
+此时 demo 会额外起一个本地 HTTP 服务（默认 4041 端口）：
+
+```bash
+curl http://localhost:4041/health      # 健康检查 -> 200 ok
+curl http://localhost:4041/shutdown    # 关闭 -> demo 正常收尾退出
+```
+
+端口可改：`--keep-alive=4042`。
 
 `./scripts/run.sh` 内部就是 `sbt "runMain <class>"`，等价写法：
 
