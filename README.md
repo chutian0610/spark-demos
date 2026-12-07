@@ -31,7 +31,7 @@ sdk install sbt
 ## 快速开始
 
 ```bash
-git clone <this-repo>
+git clone https://github.com/<你的用户名>/spark-demos.git
 cd spark-demos
 
 ./scripts/run.sh                              # 默认跑 demos.d1.HelloSpark
