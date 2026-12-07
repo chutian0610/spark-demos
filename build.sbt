@@ -1,0 +1,45 @@
+name := "spark-demos"
+organization := "study"
+version := "0.1.0"
+
+// 版本必须与 ~/Study/spark 源码严格一致，否则断点行号对不上
+scalaVersion := "2.12.18"
+libraryDependencies += "org.apache.spark" %% "spark-core" % "3.5.10"
+
+// fork 出独立 JVM：jdwp 参数、堆设置都不会影响 sbt 自身
+fork := true
+
+javaOptions ++= Seq(
+  // ── JDK 17 模块封装 ──
+  // Spark 3.5 会访问 sun.nio.ch 等 JDK 内部 API，JDK 9+ 必须显式开放。
+  // 取值抄自 spark/project/SparkBuild.scala:1623-1637 (JavaModuleOptions)
+  "--add-opens=java.base/java.lang=ALL-UNNAMED",
+  "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
+  "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+  "--add-opens=java.base/java.io=ALL-UNNAMED",
+  "--add-opens=java.base/java.net=ALL-UNNAMED",
+  "--add-opens=java.base/java.nio=ALL-UNNAMED",
+  "--add-opens=java.base/java.util=ALL-UNNAMED",
+  "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
+  "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+  "--add-opens=java.base/jdk.internal.ref=ALL-UNNAMED",
+  "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
+  "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+  "--add-opens=java.base/sun.security.action=ALL-UNNAMED",
+  "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED",
+  "-Djdk.reflect.useDirectMethodHandle=false"
+)
+
+// 挂上 jdwp 调试端口：仅在 scripts/debug.sh 传入 -Ddemos.jdwp=true 时启用。
+// 不能默认开启 —— 5005 端口会被长期占用，第二个进程就起不来。
+// 参数格式与 Spark 官方一致（spark/project/SparkBuild.scala:1653）
+javaOptions ++= {
+  if (sys.props.getOrElse("demos.jdwp", "false").toBoolean) {
+    Seq("-agentlib:jdwp=transport=dt_socket,suspend=n,server=y,address=localhost:5005")
+  } else {
+    Seq.empty
+  }
+}
+
+// 日志级别：让 demo 输出干净，只留 WARN 以上
+javaOptions += "-Dlog4j.configuration=log4j2.properties"
