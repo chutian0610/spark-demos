@@ -1,0 +1,26 @@
+docs/03-Demo说明.md
+  s_c1206590c8dcae::t_a53ef0a648e583 42
+docs/04-常见问题.md
+  s_c1206590c8dcae::t_9142bd006e7b82 1-10,12-344
+  s_c1206590c8dcae::t_a53ef0a648e583 11
+docs/01-本地环境搭建.md
+  s_c1206590c8dcae::t_a53ef0a648e583 115-117
+README.md
+  s_c1206590c8dcae::t_a53ef0a648e583 109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a2e8bd273239946c7c62bcde9cb3f0862332df36",
+  "prompts": {},
+  "sessions": {
+    "s_c1206590c8dcae": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "9147b13a-f3d2-4239-8a3f-9b8294990458",
+        "model": "user_custom_provider/minimax-m3.1-flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
