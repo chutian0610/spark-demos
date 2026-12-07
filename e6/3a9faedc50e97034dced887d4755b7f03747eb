@@ -1,0 +1,29 @@
+docs/03-Demo说明.md
+  s_c1206590c8dcae::t_28d1a7ee7e13dc 243-314
+README.md
+  s_c1206590c8dcae::t_28d1a7ee7e13dc 12,49-54,98
+src/main/scala/demos/d4/UiTour.scala
+  s_c1206590c8dcae::t_814b44d3ef2ae5 29-30
+  s_c1206590c8dcae::t_28f595bd17af95 44,54,63
+  s_c1206590c8dcae::t_08f9f8b7fcaf5a 45,55,65
+  s_c1206590c8dcae::t_d0044ec2dff041 64
+  s_c1206590c8dcae::t_2f70e9f63efd0e 1-28,31-43,46-53,56-62,66-89
+docs/01-本地环境搭建.md
+  s_c1206590c8dcae::t_28d1a7ee7e13dc 48-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e63a9faedc50e97034dced887d4755b7f03747eb",
+  "prompts": {},
+  "sessions": {
+    "s_c1206590c8dcae": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "9147b13a-f3d2-4239-8a3f-9b8294990458",
+        "model": "user_custom_provider/minimax-m3.1-flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
