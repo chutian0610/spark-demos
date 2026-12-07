@@ -1,0 +1,35 @@
+ide/StageSplitDemo.run.xml
+  s_c1206590c8dcae::t_ec3810a6b629ac 1-12
+build.sbt
+  s_c1206590c8dcae::t_420878348035c4 26-38
+ide/README.md
+  s_c1206590c8dcae::t_ec3810a6b629ac 1-33
+ide/ClassSource.run.xml
+  s_c1206590c8dcae::t_ec3810a6b629ac 1-11
+docs/02-断点调试指南.md
+  s_c1206590c8dcae::t_1e2442af6e74dd 118-163
+ide/DebugTarget.run.xml
+  s_c1206590c8dcae::t_ec3810a6b629ac 1-12
+ide/HelloSpark.run.xml
+  s_c1206590c8dcae::t_ec3810a6b629ac 1-12
+docs/01-本地环境搭建.md
+  s_c1206590c8dcae::t_1e2442af6e74dd 81
+README.md
+  s_c1206590c8dcae::t_ced786f967c481 94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "73afab49402b47c448268b35fa2fe88110468999",
+  "prompts": {},
+  "sessions": {
+    "s_c1206590c8dcae": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "9147b13a-f3d2-4239-8a3f-9b8294990458",
+        "model": "user_custom_provider/minimax-m3.1-flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
