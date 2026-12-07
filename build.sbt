@@ -41,5 +41,6 @@ javaOptions ++= {
   }
 }
 
-// 日志级别：让 demo 输出干净，只留 WARN 以上
-javaOptions += "-Dlog4j.configuration=log4j2.properties"
+// 日志级别：让 demo 输出干净，只留 WARN 以上。
+// 注意属性名：log4j2 用 log4j2.configurationFile（log4j.configuration 是 1.x 的，不生效）
+javaOptions += "-Dlog4j2.configurationFile=log4j2.properties"
