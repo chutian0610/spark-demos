@@ -91,6 +91,7 @@ cd /path/to/spark && sbt core/package
 - [本地环境搭建](docs/01-本地环境搭建.md) —— 装什么、怎么跑、报错怎么查
 - [断点调试指南](docs/02-断点调试指南.md) —— 怎么对 Spark 源码下断点并命中
 - [Demo 说明](docs/03-Demo说明.md) —— 每个 demo 的完整输出与结论解读
+- [IDEA 运行配置模板](ide/README.md) —— 让 IDEA 能直接点运行 demo
 
 ## License
 

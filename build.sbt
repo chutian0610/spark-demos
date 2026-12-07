@@ -23,26 +23,19 @@ libraryDependencies ++= Seq(
 // fork 出独立 JVM：jdwp 参数、堆设置都不会影响 sbt 自身
 fork := true
 
-javaOptions ++= Seq(
-  // ── JDK 17 模块封装 ──
-  // Spark 3.5 会访问 sun.nio.ch 等 JDK 内部 API，JDK 9+ 必须显式开放。
-  // 取值来自 Apache Spark 的 project/SparkBuild.scala (JavaModuleOptions)
-  "--add-opens=java.base/java.lang=ALL-UNNAMED",
-  "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
-  "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
-  "--add-opens=java.base/java.io=ALL-UNNAMED",
-  "--add-opens=java.base/java.net=ALL-UNNAMED",
-  "--add-opens=java.base/java.nio=ALL-UNNAMED",
-  "--add-opens=java.base/java.util=ALL-UNNAMED",
-  "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
-  "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
-  "--add-opens=java.base/jdk.internal.ref=ALL-UNNAMED",
-  "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-  "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
-  "--add-opens=java.base/sun.security.action=ALL-UNNAMED",
-  "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED",
-  "-Djdk.reflect.useDirectMethodHandle=false"
-)
+// JVM 参数放在 scripts/jvm-options.txt —— 与 scripts/run-local.sh 共用同一份，
+// 改一处两边同时生效。
+//
+// 为什么要这些: JDK 9+ 的模块封装（JPMS）默认不把 sun.nio.ch 等 JDK 内部 API
+// 导出给 unnamed module，而 Spark 3.5 的 StorageUtils 会直接访问
+// sun.nio.ch.DirectBuffer —— 不加就会抛 IllegalAccessError。
+// 取值来自 Apache Spark 的 project/SparkBuild.scala (JavaModuleOptions)。
+//
+// 注意: IDEA 的 Run Configuration **不读** build.sbt 的 javaOptions，
+// 在 IDE 里跑 demo 需要手动把同样的参数填进 VM options（见 docs/02）。
+javaOptions ++= IO.readLines(baseDirectory.value / "scripts" / "jvm-options.txt")
+  .map(_.trim)
+  .filter(line => line.nonEmpty && !line.startsWith("#"))
 
 // 挂上 jdwp 调试端口：仅在 scripts/debug.sh 传入 -Ddemos.jdwp=true 时启用。
 // 不能默认开启 —— 5005 端口会被长期占用，第二个进程就起不来。
