@@ -1,0 +1,24 @@
+docs/04-常见问题.md
+  s_c1206590c8dcae::t_91135cd620f377 26,28-32
+  s_c1206590c8dcae::t_e80037e87fee22 34,36-39,42-43
+README.md
+  s_c1206590c8dcae::t_91135cd620f377 79
+docs/02-断点调试指南.md
+  s_c1206590c8dcae::t_91135cd620f377 138,140-147,149-150,152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7d96fd7e6d42cafd53c9e14dc98315518845e408",
+  "prompts": {},
+  "sessions": {
+    "s_c1206590c8dcae": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "9147b13a-f3d2-4239-8a3f-9b8294990458",
+        "model": "user_custom_provider/minimax-m3.1-flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
