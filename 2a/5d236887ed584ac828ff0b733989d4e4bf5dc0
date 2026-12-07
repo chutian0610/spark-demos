@@ -1,0 +1,27 @@
+src/main/scala/demos/DemoKit.scala
+  s_c1206590c8dcae::t_b09ff37f979c83 3,43
+  s_c1206590c8dcae::t_cb2c6e3bf80bf1 7-8,79
+  s_c1206590c8dcae::t_4a0fd83f847031 50-58,69
+  s_c1206590c8dcae::t_fb0e44c3bbeb67 4-6,9-10,12-25,29-31,33-34,37-42,44-49,59-68,70-78,80-93
+docs/03-Demo说明.md
+  s_c1206590c8dcae::t_e11b861dd4097e 31-73
+README.md
+  s_c1206590c8dcae::t_e11b861dd4097e 40,47-54
+  s_c1206590c8dcae::t_d38d4cf4c81d00 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2a5d236887ed584ac828ff0b733989d4e4bf5dc0",
+  "prompts": {},
+  "sessions": {
+    "s_c1206590c8dcae": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "9147b13a-f3d2-4239-8a3f-9b8294990458",
+        "model": "user_custom_provider/minimax-m3.1-flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
