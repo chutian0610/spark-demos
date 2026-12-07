@@ -1,0 +1,25 @@
+docs/01-本地环境搭建.md
+  s_c1206590c8dcae::t_949cedb067cc34 7,9-12,29-30,35,45-46,53,65-67,69-71,73,86,100-113,115,127
+docs/02-断点调试指南.md
+  s_c1206590c8dcae::t_2d2ff4172c3a89 118,164,166,183,196,214,253,258,266,281,293,306,312-327
+docs/03-Demo说明.md
+  s_c1206590c8dcae::t_711c814ce9002a 14,17,20,23-29,32,34,36,39,42,92-93,179-180,223-235,238-239,242-250,252-256,258-262,265,267,269-271,273-283,285-291,294-325
+README.md
+  s_c1206590c8dcae::t_525aaa2cca3c00 73-85,95,97-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8660126e7644d3f23348dfe8c5b72ade643497c0",
+  "prompts": {},
+  "sessions": {
+    "s_c1206590c8dcae": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "9147b13a-f3d2-4239-8a3f-9b8294990458",
+        "model": "user_custom_provider/minimax-m3.1-flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
