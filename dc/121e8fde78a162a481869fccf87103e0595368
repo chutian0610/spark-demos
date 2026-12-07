@@ -1,0 +1,33 @@
+README.md
+  s_c1206590c8dcae::t_26f14c612cb76b 38-40,42-44
+docs/03-Demo说明.md
+  s_c1206590c8dcae::t_26f14c612cb76b 14-74
+scripts/run.sh
+  s_c1206590c8dcae::t_34ef29123812c0 32-34
+src/main/scala/demos/d3/DebugTarget.scala
+  s_c1206590c8dcae::t_ec403fd851a9a5 48
+src/main/scala/demos/d2/StageSplitDemo.scala
+  s_c1206590c8dcae::t_ec403fd851a9a5 84
+src/main/scala/demos/DemoKit.scala
+  s_c1206590c8dcae::t_ec403fd851a9a5 1-27
+src/main/scala/demos/d1/HelloSpark.scala
+  s_c1206590c8dcae::t_ec403fd851a9a5 37
+scripts/debug.sh
+  s_c1206590c8dcae::t_34ef29123812c0 20,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dc121e8fde78a162a481869fccf87103e0595368",
+  "prompts": {},
+  "sessions": {
+    "s_c1206590c8dcae": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "9147b13a-f3d2-4239-8a3f-9b8294990458",
+        "model": "user_custom_provider/minimax-m3.1-flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
