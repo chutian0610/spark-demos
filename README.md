@@ -9,7 +9,7 @@
 
 ## 特性
 
-- **三个实验 + 一个诊断工具**：最小可运行 / Stage 切分观察 / 断点靶子 / class 来源诊断
+- **五个可运行程序**：最小可运行 / Stage 切分观察 / 断点靶子 / Spark UI 导览 / class 来源诊断
 - **输出干净**：log4j2 压到 WARN 只留结论；需要观察 Stage 时改用 `SparkListener` 精确捕获
 - **零环境摩擦**：JDK 17 所需的 `--add-opens` 已内置，不用自己配
 - **开箱可调试**：一条命令起 JDWP 端口，IDE 直接 attach，断点能命中 Spark 源码行
@@ -44,6 +44,12 @@ cd spark-demos
 ```bash
 ./scripts/run.sh demos.d1.HelloSpark --keep-alive
 open http://localhost:4040
+```
+
+想系统看一遍 UI 的各个页面，用导览 demo（每跑一步就告诉你去看哪页）：
+
+```bash
+./scripts/run.sh demos.d4.UiTour --keep-alive
 ```
 
 此时 demo 会额外起一个本地 HTTP 服务（默认 4041 端口）：
@@ -89,6 +95,7 @@ spark-demos/
 | [`d1.HelloSpark`](src/main/scala/demos/d1/HelloSpark.scala) | 环境、并行度、血缘 |
 | [`d2.StageSplitDemo`](src/main/scala/demos/d2/StageSplitDemo.scala) | Stage 如何被切分 |
 | [`d3.DebugTarget`](src/main/scala/demos/d3/DebugTarget.scala) | 断点落点、Task 在哪个线程跑 |
+| [`d4.UiTour`](src/main/scala/demos/d4/UiTour.scala) | Spark UI 导览：每个页面能回答什么问题 |
 | [`d0.ClassSource`](src/main/scala/demos/d0/ClassSource.scala) | *（诊断工具）* 关键 class 实际从哪加载 |
 
 每个 demo 的完整输出与结论解读见 **[Demo 说明](docs/03-Demo说明.md)**。
