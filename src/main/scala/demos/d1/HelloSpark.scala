@@ -34,6 +34,7 @@ object HelloSpark {
     val result = mapped.sum()
     println(s"[d1] sum = $result")
 
+    demos.DemoKit.keepAliveIfRequested(args)
     sc.stop()
     println("[d1] done. Spark UI: http://localhost:4040")
   }

@@ -17,6 +17,7 @@ if ! command -v sbt >/dev/null 2>&1; then
 fi
 
 MAIN="${1:-demos.d3.DebugTarget}"
+shift || true
 JDWP_PORT="${JDWP_PORT:-5005}"
 
 # 端口被上次残留进程占用时会报 "Address already in use"，先清掉
@@ -28,4 +29,4 @@ fi
 
 echo ">>> 调试模式运行 $MAIN"
 echo ">>> 在 IDEA 里 attach 到 localhost:${JDWP_PORT}（见 docs/02-断点调试指南.md）"
-exec sbt -batch -Ddemos.jdwp=true -Ddemos.jdwp.port="${JDWP_PORT}" "runMain $MAIN"
+exec sbt -batch -Ddemos.jdwp=true -Ddemos.jdwp.port="${JDWP_PORT}" "runMain $MAIN $*"

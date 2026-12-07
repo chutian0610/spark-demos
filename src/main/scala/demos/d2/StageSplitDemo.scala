@@ -81,6 +81,7 @@ object StageSplitDemo {
       |  4. 对比 C：mapValues 在 groupByKey 之上，用的是 '|'（窄），不额外切 Stage
       |""".stripMargin)
 
+    demos.DemoKit.keepAliveIfRequested(args)
     sc.stop()
   }
 }

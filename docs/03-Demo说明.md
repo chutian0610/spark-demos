@@ -11,6 +11,67 @@
 
 ---
 
+## 怎么看 Spark UI
+
+demo 默认跑完就退出，UI 也就没了。两层原因：
+
+1. `sc.stop()` 一执行，UI 立刻关闭
+2. 光「不调 `sc.stop()`」也留不住 —— Spark 的 Jetty 线程池是 **daemon 线程**，
+   `main` 返回后 JVM 直接结束，shutdown hook 随即把 UI 关掉
+
+（实测过：去掉 `sc.stop()` 后 sbt 照样立刻退出，进程不残留。）
+
+所以要**显式阻塞主线程**。加 `--keep-alive` 即可：
+
+```bash
+./scripts/run.sh demos.d1.HelloSpark --keep-alive
+open http://localhost:4040
+```
+
+它在 `sc.stop()` 之前调用 `DemoKit.keepAliveIfRequested(args)`，
+用 `Thread.sleep` 把主线程挂住，UI 就能一直访问，Ctrl-C 结束。
+
+### 用 REST API 拿数据，比翻 HTML 页面方便
+
+Spark UI 自带 REST API，程序化取内部状态：
+
+```bash
+curl -s http://localhost:4040/api/v1/applications
+```
+
+```json
+[ {
+  "id" : "local-1796625999791",
+  "name" : "d1-hello",
+  "appSparkVersion" : "3.5.10",
+  "completed" : false,
+  ...
+} ]
+```
+
+常用端点：
+
+| 端点 | 内容 |
+|---|---|
+| `/api/v1/applications` | 所有 application |
+| `/api/v1/applications/{appId}/jobs` | job 列表 |
+| `/api/v1/applications/{appId}/stages` | stage 列表（能看到 numTasks、parents） |
+| `/api/v1/applications/{appId}/stages/{stageId}` | stage 的 DAG 图 |
+| `/api/v1/applications/{appId}/environment` | 完整的 Spark 配置（所有参数及其默认值） |
+
+`environment` 那个端点特别有用 —— 能看到所有配置项的**实际生效值**，
+排查参数问题时比翻文档快得多。
+
+### 或者用发行版的 spark-shell
+
+发行版的 REPL 不退出，UI 也是常驻的，适合随手试算子：
+
+```bash
+$SPARK_DIST/bin/spark-shell --master 'local[2]'
+```
+
+---
+
 ## d1 · HelloSpark
 
 ```bash

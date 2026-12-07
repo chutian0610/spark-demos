@@ -35,8 +35,13 @@ cd spark-demos
 
 ./scripts/run.sh                              # 默认跑 demos.d1.HelloSpark
 ./scripts/run.sh demos.d2.StageSplitDemo     # 跑别的 demo
+```
 
-open http://localhost:4040                    # Spark UI（demo 跑完后就没了）
+想看 Spark UI 就加 `--keep-alive`（跑完不退出，UI 常驻，Ctrl-C 结束）：
+
+```bash
+./scripts/run.sh demos.d1.HelloSpark --keep-alive
+open http://localhost:4040
 ```
 
 `./scripts/run.sh` 内部就是 `sbt "runMain <class>"`，等价写法：

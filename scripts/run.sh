@@ -29,5 +29,6 @@ if [ "${JAVA_MAJOR:-0}" -lt 17 ]; then
 fi
 
 MAIN="${1:-demos.d1.HelloSpark}"
-echo ">>> 运行 $MAIN"
-exec sbt -batch "runMain $MAIN"
+shift || true
+echo ">>> 运行 $MAIN $*"
+exec sbt -batch "runMain $MAIN $*"

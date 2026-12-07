@@ -45,6 +45,7 @@ object DebugTarget {
     val sum = mapped.filter(_ > 20).sum()
     println(s"[d3] sum = $sum")
 
+    demos.DemoKit.keepAliveIfRequested(args)
     sc.stop()
   }
 }
