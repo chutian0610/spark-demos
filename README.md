@@ -76,7 +76,7 @@ sbt "runMain demos.d1.HelloSpark"
 |---|---|---|
 | 日常跑一个 demo | sbt | `./scripts/run.sh demos.d1.HelloSpark` |
 | 留住 Spark UI 看 | sbt + `--keep-alive` | `./scripts/run.sh demos.d1.HelloSpark --keep-alive` |
-| 在 IDE 里改代码 + 下断点 | IDEA 运行配置 | 见 [IDEA 运行配置模板](ide/README.md) |
+| 在 IDE 里改代码 + 下断点 | IDEA 运行配置 | 见 [断点调试指南](docs/02-断点调试指南.md) |
 | 改 Spark 源码看效果 | `run-local.sh` | `./scripts/run-local.sh /path/to/spark demos.d1.HelloSpark` |
 
 > **IDEA 里跑 demo 需要额外的 JVM 参数**（`--add-opens`），
@@ -107,7 +107,6 @@ JVM 会在 5005 端口等待调试器，在 IDE 里 attach 即可在 Spark 源�
 - [断点调试指南](docs/02-断点调试指南.md) —— 怎么对 Spark 源码下断点并命中
 - [Demo 说明](docs/03-Demo说明.md) —— 每个 demo 的完整输出与结论解读
 - [常见问题](docs/04-常见问题.md) —— 报错症状 → 根因 → 解决，按症状查
-- [IDEA 运行配置模板](ide/README.md) —— 让 IDEA 能直接点运行 demo
 
 ## License
 
