@@ -1,5 +1,7 @@
 # spark-demos
 
+[![CI](https://github.com/chutian0610/spark-demos/actions/workflows/ci.yml/badge.svg)](https://github.com/chutian0610/spark-demos/actions/workflows/ci.yml)
+
 可运行、可打断点的 **Apache Spark 实验场**。
 
 在读 Spark 源码之前，先把现象亲手跑出来 —— 「Stage 的边界就是 Shuffle 边界」这句话，
@@ -7,7 +9,7 @@
 
 ## 特性
 
-- **四个可运行程序**：最小可运行 / Stage 切分观察 / 断点靶子 / class 来源诊断
+- **三个实验 + 一个诊断工具**：最小可运行 / Stage 切分观察 / 断点靶子 / class 来源诊断
 - **输出干净**：log4j2 压到 WARN 只留结论；需要观察 Stage 时改用 `SparkListener` 精确捕获
 - **零环境摩擦**：JDK 17 所需的 `--add-opens` 已内置，不用自己配
 - **开箱可调试**：一条命令起 JDWP 端口，IDE 直接 attach，断点能命中 Spark 源码行
@@ -59,6 +61,27 @@ curl http://localhost:4041/shutdown    # 关闭 -> demo 正常收尾退出
 sbt "runMain demos.d1.HelloSpark"
 ```
 
+## 项目结构
+
+```
+spark-demos/
+├── build.sbt                       # Spark 3.5.10 / Scala 2.12.18，JDK17 参数，jetty 依赖
+├── scripts/
+│   ├── run.sh                      # 跑一个 demo
+│   ├── debug.sh                    # 带 JDWP 调试端口跑
+│   ├── run-local.sh                # 用本地编译的 Spark 源码跑
+│   └── jvm-options.txt             # JVM 参数的唯一来源
+├── src/main/scala/demos/
+│   ├── DemoKit.scala               # --keep-alive 的实现（探活 + 优雅关闭）
+│   ├── d0/ClassSource.scala        # 诊断：class 从哪加载
+│   ├── d1/HelloSpark.scala         # 最小可运行
+│   ├── d2/StageSplitDemo.scala     # Stage 切分观察
+│   └── d3/DebugTarget.scala        # 断点靶子
+├── src/main/resources/
+│   └── log4j2.properties           # 日志级别
+└── docs/                           # 见下方文档索引
+```
+
 ## Demo 一览
 
 | Demo | 验证什么 |
@@ -66,7 +89,7 @@ sbt "runMain demos.d1.HelloSpark"
 | [`d1.HelloSpark`](src/main/scala/demos/d1/HelloSpark.scala) | 环境、并行度、血缘 |
 | [`d2.StageSplitDemo`](src/main/scala/demos/d2/StageSplitDemo.scala) | Stage 如何被切分 |
 | [`d3.DebugTarget`](src/main/scala/demos/d3/DebugTarget.scala) | 断点落点、Task 在哪个线程跑 |
-| [`d0.ClassSource`](src/main/scala/demos/d0/ClassSource.scala) | 诊断：关键 class 实际从哪加载 |
+| [`d0.ClassSource`](src/main/scala/demos/d0/ClassSource.scala) | *（诊断工具）* 关键 class 实际从哪加载 |
 
 每个 demo 的完整输出与结论解读见 **[Demo 说明](docs/03-Demo说明.md)**。
 
@@ -107,6 +130,11 @@ JVM 会在 5005 端口等待调试器，在 IDE 里 attach 即可在 Spark 源�
 - [断点调试指南](docs/02-断点调试指南.md) —— 怎么对 Spark 源码下断点并命中
 - [Demo 说明](docs/03-Demo说明.md) —— 每个 demo 的完整输出与结论解读
 - [常见问题](docs/04-常见问题.md) —— 报错症状 → 根因 → 解决，按症状查
+
+## 持续集成
+
+`.github/workflows/ci.yml` 在每次 push 与 PR 时跑：编译 + 依次运行四个 demo，
+任何改动导致 demo 行为变化都会被发现。
 
 ## License
 

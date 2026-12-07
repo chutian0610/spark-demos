@@ -24,6 +24,9 @@ jobs:
         run: sbt -batch compile
 
       - name: Run demos
+        # 注意: 不能带 --keep-alive —— 那样进程不会退出，CI 会挂住
         run: |
+          sbt -batch "runMain demos.d0.ClassSource"
           sbt -batch "runMain demos.d1.HelloSpark"
           sbt -batch "runMain demos.d2.StageSplitDemo"
+          sbt -batch "runMain demos.d3.DebugTarget"
