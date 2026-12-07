@@ -10,12 +10,14 @@ import org.apache.spark.{SparkConf, SparkContext}
  * 建议的断点位置（由浅入深）：
  *   1. 本文件闭包内               —— 看到单个 partition 的数据、线程名
  *   2. 本文件 Action 处           —— Driver 侧，看到 Task 调度信息
- *   3. spark 源码 RDD.scala:419   —— map 的实现，看 Spark 怎么造 MapPartitionsRDD
- *   4. spark 源码 Executor.scala:454  —— TaskRunner，Task 的真正入口
+ *   3. Spark 源码 core/src/main/scala/org/apache/spark/rdd/RDD.scala
+ *      的 map 方法 —— 看 Spark 怎么造出 MapPartitionsRDD
+ *   4. Spark 源码 core/src/main/scala/org/apache/spark/executor/Executor.scala
+ *      里的 class TaskRunner —— Task 的真正入口
  *
- * 运行（带调试端口）：
+ * 运行（带调试端口）:
  *   ./scripts/debug.sh demos.d3.DebugTarget
- *   然后 IDEA 里 Remote JVM Debug -> localhost:5005
+ *   然后在 IDEA 里 Remote JVM Debug -> localhost:5005
  */
 object DebugTarget {
 

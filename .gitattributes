@@ -1,0 +1,14 @@
+# 默认按文本处理，统一 LF
+* text=auto eol=lf
+
+# 明确声明文本类型，避免 diff 时把二进制当文本
+*.scala text
+*.sbt   text
+*.md    text
+*.yml   text
+*.sh    text eol=lf
+
+# 二进制不做换行转换
+*.jar   binary
+*.tgz   binary
+*.class binary

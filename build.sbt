@@ -2,7 +2,7 @@ name := "spark-demos"
 organization := "study"
 version := "0.1.0"
 
-// 版本必须与 ~/Study/spark 源码严格一致，否则断点行号对不上
+// 版本必须与你要阅读的 Spark 源码严格一致，否则断点行号对不上
 scalaVersion := "2.12.18"
 libraryDependencies += "org.apache.spark" %% "spark-core" % "3.5.10"
 
@@ -12,7 +12,7 @@ fork := true
 javaOptions ++= Seq(
   // ── JDK 17 模块封装 ──
   // Spark 3.5 会访问 sun.nio.ch 等 JDK 内部 API，JDK 9+ 必须显式开放。
-  // 取值抄自 spark/project/SparkBuild.scala:1623-1637 (JavaModuleOptions)
+  // 取值来自 Apache Spark 的 project/SparkBuild.scala (JavaModuleOptions)
   "--add-opens=java.base/java.lang=ALL-UNNAMED",
   "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
   "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
@@ -35,7 +35,8 @@ javaOptions ++= Seq(
 // 参数格式与 Spark 官方一致（spark/project/SparkBuild.scala:1653）
 javaOptions ++= {
   if (sys.props.getOrElse("demos.jdwp", "false").toBoolean) {
-    Seq("-agentlib:jdwp=transport=dt_socket,suspend=n,server=y,address=localhost:5005")
+    val port = sys.props.getOrElse("demos.jdwp.port", "5005")
+    Seq(s"-agentlib:jdwp=transport=dt_socket,suspend=n,server=y,address=localhost:$port")
   } else {
     Seq.empty
   }

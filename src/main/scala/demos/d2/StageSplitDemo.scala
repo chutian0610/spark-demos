@@ -7,11 +7,10 @@ import org.apache.spark.scheduler.{SparkListener, SparkListenerStageCompleted, S
  * d2 —— Stage 切分观察
  *
  * 目的：亲手验证「Stage 的边界就是 Shuffle 边界」。
- * 这是整个源码学习的主线问题，W1 已经在 local[2] 下验证过一次，
- * 这里换成分区数 4、加上 Shuffle 变体，把结论坐实。
+ * 用 4 个分区 + 三种算子链，把结论坐实。
  *
- * 运行：
- *   sbt "runMain demos.d2.StageSplitDemo"
+ * 运行:
+ *   ./scripts/run.sh demos.d2.StageSplitDemo
  */
 object StageSplitDemo {
 
@@ -21,7 +20,8 @@ object StageSplitDemo {
 
     // 观察 Stage 的正确方式：挂 SparkListener 直接捕获事件，
     // 而不是翻日志字符串（setLogLevel 会被 log4j2.properties 的显式配置盖住）。
-    // SparkListener 是 public API —— W4/W6 学调度时会正式用到它。
+    // SparkListener 是 public API: onStageSubmitted / onStageCompleted
+    // 能直接拿到 stageId、name、numTasks、parentIds，比翻日志字符串精确。
     sc.addSparkListener(new SparkListener {
       override def onStageSubmitted(e: SparkListenerStageSubmitted): Unit = {
         val i = e.stageInfo

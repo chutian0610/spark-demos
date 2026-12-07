@@ -7,8 +7,8 @@ import org.apache.spark.{SparkConf, SparkContext}
  *
  * 目的：确认本地环境 OK；建立「跑起来」的肌肉记忆。
  *
- * 运行：
- *   sbt "runMain demos.d1.HelloSpark"
+ * 运行:
+ *   ./scripts/run.sh demos.d1.HelloSpark
  *   然后打开 http://localhost:4040 看 Spark UI
  */
 object HelloSpark {

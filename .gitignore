@@ -1,10 +1,22 @@
+# sbt / Scala
 target/
 project/target/
 project/project/
 .bsp/
+.bloop/
+.metals/
+.scala-build/
+
+# IDE
 .idea/
-*.class
-*.log
+*.iml
+.vscode/
+
+# 运行时产物
 spark-warehouse/
 metastore_db/
 derby.log
+*.log
+
+# OS
+.DS_Store
