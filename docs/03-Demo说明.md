@@ -52,22 +52,40 @@
 ### 输出
 
 ```
-[d1] appId            = local-1796623807443
-[d1] defaultParallelism = 2   // local[2] -> 2
-[d1] 分区数            = 4      // parallelize 显式给了 4
+[d1] executor id        = driver   // local 模式: Driver 自己, 非独立进程
+[d1] defaultParallelism = 2   // 并发度: local[2] -> 2
+[d1] 分区数(任务量)      = 4      // 4 个 Task, 挤在 2 个 core 上分两波跑
 [d1] 血缘（Action 之前就能看到）:
-(4) MapPartitionsRDD[2] at filter at HelloSpark.scala:30 []
- |  MapPartitionsRDD[1] at map at HelloSpark.scala:30 []
+(4) MapPartitionsRDD[2] at filter at HelloSpark.scala:40 []
+ |  MapPartitionsRDD[1] at map at HelloSpark.scala:40 []
  |  ParallelCollectionRDD[0] at parallelize at HelloSpark.scala:23 []
 [d1] sum = 3366.0
+[d1] done. Spark UI: http://localhost:4040
 ```
 
 ### 解读
 
-**① `defaultParallelism` 与「实际分区数」是两回事**
+**① `executor id = driver`：local 模式下没有独立的 Executor 进程**
 
-- `defaultParallelism` = 2，来自 `local[2]` 的 total cores
-- 实际分区数 = 4，因为 `sc.parallelize(1 to 100, 4)` 显式指定了 4
+Executor 是**逻辑角色**（资源承载单元），不是进程。local 模式下它被建在 Driver 进程内部
+（`new Executor(..., isLocal = true)`），所以 `ps` 里看不到 executor 进程，
+但 UI 的 Executors 页会有一个 `id=driver` 的条目。
+
+**② `defaultParallelism` 与「实际分区数」是两回事**
+
+- `defaultParallelism` = 2，来自 `local[2]` 的 total cores → **并发度**
+- 实际分区数 = 4，因为 `sc.parallelize(1 to 100, 4)` 显式指定了 4 → **任务量**
+
+4 个 Task 挤在 2 个 core 上，分两波跑完。
+
+**③ 为什么这行不用 `SparkListener` 拿**
+
+`onExecutorAdded` 事件在 `SparkContext` 构造**期间**就 post 了，而 listener 是构造**之后**
+才注册的——异步 dispatcher 早把事件处理完了，所以永远收不到。
+
+可靠的办法是问 UI 要：`GET /api/v1/applications/<appId>/executors`。
+或直接读配置——Spark 在构造时把 `spark.executor.id` 设成了 `"driver"`
+（见 `SparkContext.scala:444`），这是 public API，比 listener 可靠。
 
 **② 窄依赖 1:1 继承父分区数**
 

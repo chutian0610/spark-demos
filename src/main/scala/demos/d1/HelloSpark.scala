@@ -5,7 +5,9 @@ import org.apache.spark.{SparkConf, SparkContext}
 /**
  * d1 —— 最小可运行程序
  *
- * 目的：确认本地环境 OK；建立「跑起来」的肌肉记忆。
+ * 目的：确认本地环境 OK；并认清两个角色分别跑在哪：
+ *   - Executor —— local 模式下它不是独立进程，而是 Driver 进程内的工作线程
+ *   - 并发度（totalCores）vs 任务量（分区数）
  *
  * 运行:
  *   ./scripts/run.sh demos.d1.HelloSpark
@@ -19,12 +21,20 @@ object HelloSpark {
       .setMaster("local[2]")
     val sc = new SparkContext(conf)
 
-    // parallelize(数据, 分区数) —— 第二个参数决定并行度
+    // parallelize(数据, 分区数) —— 第二个参数决定的是任务量，不是并发度
     val nums = sc.parallelize(1 to 100, 4)
 
-    println(s"[d1] appId            = ${sc.applicationId}")
-    println(s"[d1] defaultParallelism = ${sc.defaultParallelism}   // local[2] -> 2")
-    println(s"[d1] 分区数            = ${nums.getNumPartitions}      // parallelize 显式给了 4")
+    // Executor 是谁：local 模式下 Spark 把 executorId 设成了字符串 "driver" ——
+    // 因为 Executor 就建在 Driver 进程里（isLocal = true），不是独立 JVM。
+    // 所以 ps 里看不到 executor 进程，但 UI 的 Executors 页有一个 id=driver 的条目。
+    //
+    // 注意: 这里不能用 addSparkListener 监听 onExecutorAdded —— 那个事件在
+    // SparkContext 构造期间就 post 了，而 listener 是构造之后才注册的，
+    // 异步 dispatcher 早把事件处理完了，所以永远收不到。想观察 executor，去问 UI。
+    val executorId = sc.getConf.get("spark.executor.id")
+    println(s"[d1] executor id        = $executorId   // local 模式: Driver 自己, 非独立进程")
+    println(s"[d1] defaultParallelism = ${sc.defaultParallelism}   // 并发度: local[2] -> 2")
+    println(s"[d1] 分区数(任务量)      = ${nums.getNumPartitions}      // 4 个 Task, 挤在 2 个 core 上分两波跑")
 
     // Transformation 是惰性的，这里只是建了血缘
     val mapped = nums.map(_ * 2).filter(_ % 3 == 0)
