@@ -1,0 +1,28 @@
+docs/01-本地环境搭建.md
+  s_c1206590c8dcae::t_0b2b8ceec1c9fb 65-66
+README.md
+  s_c1206590c8dcae::t_3ca584e689e8a3 3-4,134-137
+  s_c1206590c8dcae::t_3d19d84ca701eb 12,64-84,92
+  s_c1206590c8dcae::t_09fba9847216d0 138
+docs/04-常见问题.md
+  s_c1206590c8dcae::t_2eb54044c97d11 140-141,143
+  s_c1206590c8dcae::t_0b2b8ceec1c9fb 3,7-11,24-25,27,56-57,81,115-116,118,196-198,200-201,278-279,281-282,284-285
+.github/workflows/ci.yml
+  s_c1206590c8dcae::t_3ca584e689e8a3 27,29,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0b10d4779e89c5ee669049c546fb959754598e65",
+  "prompts": {},
+  "sessions": {
+    "s_c1206590c8dcae": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "9147b13a-f3d2-4239-8a3f-9b8294990458",
+        "model": "user_custom_provider/minimax-m3.1-flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
