@@ -1,0 +1,21 @@
+README.md
+  s_c1206590c8dcae::t_908c908b712b22 5-6,10-11,22,24,27-28,33,48,50-55,57,65-66,68,79
+docs/03-Demo说明.md
+  s_c1206590c8dcae::t_908c908b712b22 1-215
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "015508f9354e1b5e3d21dd4a08748a964ffab11a",
+  "prompts": {},
+  "sessions": {
+    "s_c1206590c8dcae": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "9147b13a-f3d2-4239-8a3f-9b8294990458",
+        "model": "user_custom_provider/minimax-m3.1-flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
