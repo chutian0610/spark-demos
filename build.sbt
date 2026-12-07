@@ -6,6 +6,20 @@ version := "0.1.0"
 scalaVersion := "2.12.18"
 libraryDependencies += "org.apache.spark" %% "spark-core" % "3.5.10"
 
+// Spark 的 pom 里 jetty 是 <scope>provided</scope>，Maven 不传递 ——
+// 但 local 模式要启动 Spark UI，必须显式加，否则 UI 起不来（且报错被静默吞掉）。
+// 版本取自 spark-parent 的 jetty.version
+val jettyVersion = "9.4.58.v20250814"
+libraryDependencies ++= Seq(
+  "org.eclipse.jetty" % "jetty-util"      % jettyVersion,
+  "org.eclipse.jetty" % "jetty-server"    % jettyVersion,
+  "org.eclipse.jetty" % "jetty-servlet"   % jettyVersion,
+  "org.eclipse.jetty" % "jetty-http"      % jettyVersion,
+  "org.eclipse.jetty" % "jetty-security"  % jettyVersion,
+  "org.eclipse.jetty" % "jetty-util-ajax" % jettyVersion,
+  "org.eclipse.jetty" % "jetty-webapp"    % jettyVersion
+)
+
 // fork 出独立 JVM：jdwp 参数、堆设置都不会影响 sbt 自身
 fork := true
 
