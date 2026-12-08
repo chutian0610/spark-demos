@@ -20,3 +20,6 @@ derby.log
 
 # OS
 .DS_Store
+
+# standalone 集群的运行时产物
+.standalone/
