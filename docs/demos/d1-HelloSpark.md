@@ -17,7 +17,7 @@
 [d1] 血缘（Action 之前就能看到）:
 (4) MapPartitionsRDD[2] at filter at HelloSpark.scala:40 []
  |  MapPartitionsRDD[1] at map at HelloSpark.scala:40 []
- |  ParallelCollectionRDD[0] at parallelize at HelloSpark.scala:23 []
+ |  ParallelCollectionRDD[0] at parallelize at HelloSpark.scala:25 []
 [d1] sum = 3366.0
 [d1] done. Spark UI: http://localhost:4040
 ```

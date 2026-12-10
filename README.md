@@ -9,7 +9,7 @@
 
 ## 特性
 
-- **五个可运行程序**：最小可运行 / Stage 切分观察 / 断点靶子 / Spark UI 导览 / class 来源诊断
+- **八个可运行程序**：最小可运行 / Stage 切分观察 / Stage 产生过程 / 闭包清理 / 断点靶子 / Spark UI 导览 / 作业生命周期 / class 来源诊断
 - **输出干净**：log4j2 压到 WARN 只留结论；需要观察 Stage 时改用 `SparkListener` 精确捕获
 - **零环境摩擦**：JDK 17 所需的 `--add-opens` 已内置，不用自己配
 - **开箱可调试**：一条命令起 JDWP 端口，IDE 直接 attach，断点能命中 Spark 源码行
@@ -147,7 +147,9 @@ spark-demos/
 │   ├── d2/StageSplitDemo.scala     # Stage 切分观察
 │   ├── d3/DebugTarget.scala        # 断点靶子
 │   ├── d4/UiTour.scala             # Spark UI 导览
-│   └── d5/SubmitLifecycle.scala    # 作业生命周期：Driver 在哪个进程
+│   ├── d5/SubmitLifecycle.scala    # 作业生命周期：Driver 在哪个进程
+│   ├── d6/StageCreation.scala      # Stage 是怎么造出来的
+│   └── d7/ClosureCleaner.scala     # 闭包捕获什么、序列化在哪一级校验
 ├── src/main/resources/
 │   └── log4j2.properties           # 日志级别
 └── docs/                           # 见下方文档索引
@@ -169,6 +171,8 @@ spark-demos/
 | [`d3.DebugTarget`](src/main/scala/demos/d3/DebugTarget.scala) | 断点落点、Task 在哪个线程跑 |
 | [`d4.UiTour`](src/main/scala/demos/d4/UiTour.scala) | Spark UI 导览：每个页面能回答什么问题 |
 | [`d5.SubmitLifecycle`](src/main/scala/demos/d5/SubmitLifecycle.scala) | 作业生命周期：Driver 跑在哪个进程里 |
+| [`d6.StageCreation`](src/main/scala/demos/d6/StageCreation.scala) | Stage 怎么造出来的：切割线、父子顺序、复用 |
+| [`d7.ClosureCleaner`](src/main/scala/demos/d7/ClosureCleaner.scala) | 闭包捕获什么：引用字段等于捕获整个对象、序列化在哪一级校验 |
 
 每个 demo 的完整输出与结论解读见 **[Demo 说明](docs/demos/README.md)**。
 
@@ -186,6 +190,8 @@ spark-demos/
 | `d3.DebugTarget` | [源码调试环境](https://github.victorchu.info/posts/2026/12/47afd189/) | 4.5「用 d3 真下一次断点」——线程名不是 `main` |
 | `d4.UiTour` | [源码调试环境](https://github.victorchu.info/posts/2026/12/47afd189/) | 3.5「用 Spark UI 读一次真实运行」 |
 | `d5.SubmitLifecycle` | [作业生命周期](https://github.victorchu.info/posts/2026/12/71be9370/) | 整篇的实验基础——client 与 cluster 的 Driver 进程对照 |
+| `d6.StageCreation` | [Job 是怎么来的](https://github.victorchu.info/posts/2026/12/c4bb4c7d/) | 第三章「Stage 是怎么来的」——切割线、父子顺序、复用与不重算 |
+| `d7.ClosureCleaner` | [Job 是怎么来的](https://github.victorchu.info/posts/2026/12/c4bb4c7d/) | 1.3「`clean(func)`」——闭包捕获的是值不是作用域、序列化在哪一级暴露 |
 
 ## 四种跑法，怎么选
 

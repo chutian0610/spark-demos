@@ -10,6 +10,8 @@
 | [`d3.DebugTarget`](d3-DebugTarget.md) | 断点落点、Task 在哪个线程跑 |
 | [`d4.UiTour`](d4-UiTour.md) | Spark UI 导览：五个页面对应哪些源码概念 |
 | [`d5.SubmitLifecycle`](d5-SubmitLifecycle.md) | 作业生命周期：Driver 跑在哪个进程里 |
+| [`d6.StageCreation`](d6-StageCreation.md) | Stage 是怎么造出来的：切割线、父子顺序、复用 |
+| [`d7.ClosureCleaner`](d7-ClosureCleaner.md) | 闭包捕获什么、序列化在哪一级校验 |
 
 除 d5 外都用一条命令跑：
 

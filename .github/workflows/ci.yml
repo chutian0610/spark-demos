@@ -31,3 +31,4 @@ jobs:
           sbt -batch "runMain demos.d2.StageSplitDemo"
           sbt -batch "runMain demos.d3.DebugTarget"
           sbt -batch "runMain demos.d6.StageCreation"
+          sbt -batch "runMain demos.d7.ClosureCleaner"
