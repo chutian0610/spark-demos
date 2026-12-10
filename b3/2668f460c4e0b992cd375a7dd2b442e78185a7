@@ -1,0 +1,41 @@
+docs/demos/README.md
+  s_8e39768403432b::t_7faca5f5a9bd20 13-14
+scripts/d7-repl-probe.scala
+  s_7a08b539b319ac::t_f384835bae74f5 1-49
+src/main/scala/demos/d7/ClosureCleaner.scala
+  s_7a08b539b319ac::t_b08cfac18a3990 1-108
+.github/workflows/ci.yml
+  s_8e39768403432b::t_7faca5f5a9bd20 34
+docs/demos/d7-ClosureCleaner.md
+  s_7a08b539b319ac::t_c09a97ecc95272 1-55,57-104
+  s_7a08b539b319ac::t_09cb525112fba3 56
+README.md
+  s_8e39768403432b::t_548173708aa9a9 150-152,174-175,193-194
+  s_7a08b539b319ac::t_e581bc9211f654 12
+docs/demos/d1-HelloSpark.md
+  s_8e39768403432b::t_ba3c0a8b41b619 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b32668f460c4e0b992cd375a7dd2b442e78185a7",
+  "prompts": {},
+  "sessions": {
+    "s_7a08b539b319ac": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f2d-e305-7460-a8ca-bd459656448f",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    },
+    "s_8e39768403432b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a258a4-335b-7233-86c5-6dab129b1013",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
