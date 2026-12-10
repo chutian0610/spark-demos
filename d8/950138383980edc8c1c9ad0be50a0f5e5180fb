@@ -1,0 +1,66 @@
+src/main/scala/demos/d6/StageCreation.scala
+  s_8e39768403432b::t_e3daf9d10ac84e 68,77,93,106
+  s_8e39768403432b::t_bd08a38c12fca7 91,94-97
+  s_8e39768403432b::t_ab43bf144183ee 103-104
+  s_8e39768403432b::t_136f241d0a63e1 79-90,112-113
+  s_8e39768403432b::t_77b9f2b0065ba9 4,42-44,56-58
+  s_8e39768403432b::t_0f0b3dab952683 1-3,5-39,45-47,49-55,59-67,69-76,78,92,98-102,105,107-111,114-121
+  s_8e39768403432b::t_fe78242c45ad22 40-41,48
+.github/workflows/ci.yml
+  s_8e39768403432b::t_7faca5f5a9bd20 33
+docs/demos/d6-StageCreation.md
+  s_8e39768403432b::t_fce035fe16b307 1-34,39-77,115-116,134,136-146,148-157
+  s_8e39768403432b::t_ae91fc483860bd 35,78-114
+  s_7a08b539b319ac::t_95c1b761bb7561 117-118,123-133
+  s_8e39768403432b::t_a1d12b7b2e5af0 119-122
+  s_8e39768403432b::t_80a82f2fec8508 36-38
+  s_8e39768403432b::t_c78ed27f3adbbb 135
+  s_8e39768403432b::t_6bdc8df6d18bc7 147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d8950138383980edc8c1c9ad0be50a0f5e5180fb",
+  "prompts": {},
+  "sessions": {
+    "s_7a08b539b319ac": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f2d-e305-7460-a8ca-bd459656448f",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    },
+    "s_8e39768403432b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a258a4-335b-7233-86c5-6dab129b1013",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  },
+  "trace_turns": {
+    "t_09cb525112fba3": 10,
+    "t_0b035cd750dd13": 9,
+    "t_0f0b3dab952683": 29,
+    "t_136f241d0a63e1": 29,
+    "t_1ed161f3f4e822": 29,
+    "t_548173708aa9a9": 29,
+    "t_77b9f2b0065ba9": 34,
+    "t_7faca5f5a9bd20": 29,
+    "t_95c1b761bb7561": 10,
+    "t_9e0b8003c3fe81": 29,
+    "t_a1d12b7b2e5af0": 31,
+    "t_ab43bf144183ee": 29,
+    "t_ae91fc483860bd": 34,
+    "t_b08cfac18a3990": 9,
+    "t_bd08a38c12fca7": 34,
+    "t_beb45004f34bca": 9,
+    "t_c09a97ecc95272": 9,
+    "t_e3daf9d10ac84e": 29,
+    "t_f384835bae74f5": 9,
+    "t_fce035fe16b307": 29,
+    "t_fe78242c45ad22": 29
+  }
+}
