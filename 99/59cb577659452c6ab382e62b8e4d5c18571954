@@ -1,0 +1,46 @@
+src/main/scala/demos/d8/StageCutRules.scala
+  s_7a08b539b319ac::t_e57b014511368d 121,128-129
+  s_7a08b539b319ac::t_420a0930cc6c55 1-2,5-41,46-47,50-103,119-120,122-127,130-135
+  s_7a08b539b319ac::t_2d7750ab2fe0bb 42-45,49
+  s_7a08b539b319ac::t_9655fa2862616f 104-106,111-118
+  s_7a08b539b319ac::t_9126b89e2267db 48
+  s_7a08b539b319ac::t_ee0828e4f7d808 3-4
+  s_7a08b539b319ac::t_f0f722342a53c4 107-108,110
+  s_7a08b539b319ac::t_ef47120d52e21b 109
+docs/demos/README.md
+  s_7a08b539b319ac::t_54e4d942584854 15
+.github/workflows/ci.yml
+  s_7a08b539b319ac::t_54e4d942584854 35
+README.md
+  s_7a08b539b319ac::t_54e4d942584854 12,152-153,177
+docs/demos/d8-StageCutRules.md
+  s_7a08b539b319ac::t_3cd2aec1f071b9 1-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "9959cb577659452c6ab382e62b8e4d5c18571954",
+  "prompts": {},
+  "sessions": {
+    "s_7a08b539b319ac": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f2d-e305-7460-a8ca-bd459656448f",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2d7750ab2fe0bb": 15,
+    "t_3cd2aec1f071b9": 15,
+    "t_420a0930cc6c55": 15,
+    "t_54e4d942584854": 15,
+    "t_9126b89e2267db": 15,
+    "t_9655fa2862616f": 15,
+    "t_e57b014511368d": 15,
+    "t_ee0828e4f7d808": 15,
+    "t_ef47120d52e21b": 15,
+    "t_f0f722342a53c4": 15
+  }
+}
