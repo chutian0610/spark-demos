@@ -1,0 +1,19 @@
+README.md
+  s_7a08b539b319ac::t_10c75f78728ba1 197
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "53c6228bfb61bbd586430d9a1c60e6575401d8f4",
+  "prompts": {},
+  "sessions": {
+    "s_7a08b539b319ac": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f2d-e305-7460-a8ca-bd459656448f",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
