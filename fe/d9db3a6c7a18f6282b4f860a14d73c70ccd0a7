@@ -1,0 +1,48 @@
+docs/demos/README.md
+  s_cdb1fffee1eef1::t_be2aaac265268e 17-22
+docs/demos/d7-ClosureCleaner.md
+  s_cdb1fffee1eef1::t_ea854ec696648c 84,87-91
+  s_cdb1fffee1eef1::t_a13c945545cb73 7-9
+build.sbt
+  s_cdb1fffee1eef1::t_da1d495723aa61 55-63
+README.md
+  s_cdb1fffee1eef1::t_3484701df88d1b 153,182-184
+  s_09b7d0d8ca18fb::t_913f4ed5dd3e51 185
+src/main/scala/demos/d7/ReplProbe.scala
+  s_cdb1fffee1eef1::t_fc6ff652a15ea2 1-7,10
+docs/03-添加新-demo.md
+  s_cdb1fffee1eef1::t_9ac2438f79dd1a 25-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "fed9db3a6c7a18f6282b4f860a14d73c70ccd0a7",
+  "prompts": {},
+  "sessions": {
+    "s_09b7d0d8ca18fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2972a-7172-7003-a4c3-877ab8febd36",
+        "model": "zcode/GLM-5.3-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    },
+    "s_cdb1fffee1eef1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29779-b30c-7bd0-aabd-11a2f0891186",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3484701df88d1b": 1,
+    "t_9ac2438f79dd1a": 1,
+    "t_a13c945545cb73": 1,
+    "t_be2aaac265268e": 1,
+    "t_da1d495723aa61": 1,
+    "t_ea854ec696648c": 1,
+    "t_fc6ff652a15ea2": 1
+  }
+}
