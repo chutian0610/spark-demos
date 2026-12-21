@@ -1,0 +1,23 @@
+scripts/jvm-options.txt
+  s_7a08b539b319ac::t_74865e7306ff7e 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "4ff9dee004efc2849127eba0470d5af664ae2965",
+  "prompts": {},
+  "sessions": {
+    "s_7a08b539b319ac": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f2d-e305-7460-a8ca-bd459656448f",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  },
+  "trace_turns": {
+    "t_74865e7306ff7e": 19,
+    "t_b08a68acc3367c": 19
+  }
+}
