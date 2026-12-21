@@ -14,6 +14,7 @@
 | [`d7.ClosureCleaner`](d7-ClosureCleaner.md) | 闭包捕获什么、序列化在哪一级校验 |
 | [`d8.StageCutRules`](d8-StageCutRules.md) | Stage 切分的判定规则与反例 |
 | [`d9.StageLifecycle`](d9-StageLifecycle.md) | Stage 与 Task 的生命周期、attempt、失败重试 |
+| [`d10.StageRetry`](d10-StageRetry.md) | Stage 级重试：FetchFailed 之后整个 Stage 重来 |
 
 d7 还有一份 REPL 对照探针
 （[`d7.ReplProbe`](../../src/main/scala/demos/d7/ReplProbe.scala)）：
