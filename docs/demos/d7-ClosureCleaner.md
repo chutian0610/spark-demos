@@ -4,6 +4,9 @@
 
 源码：[`demos/d7/ClosureCleaner.scala`](../../src/main/scala/demos/d7/ClosureCleaner.scala)
 
+配套探针：[`demos/d7/ReplProbe.scala`](../../src/main/scala/demos/d7/ReplProbe.scala)
+—— REPL 版的对照实验，用 `spark-shell -i` 跑，见文末「对照」一节。
+
 ## 怎么跑
 
 ```bash
@@ -78,10 +81,14 @@ C 场景只改了一行：`val usedOnly = holder.used`，闭包捕获的是这�
 可以用同一个对照在 shell 里验证：
 
 ```bash
-spark-shell --master 'local[1]' -i d7-repl-probe.scala
+spark-shell --master 'local[1]' -i src/main/scala/demos/d7/ReplProbe.scala
 ```
 
-脚本见 [`d7-repl-probe.scala`](../../scripts/d7-repl-probe.scala)，
+探针见 [`ReplProbe.scala`](../../src/main/scala/demos/d7/ReplProbe.scala)，
+它放在 d7 的源码目录里（这一组代码聚在一起），但**不是编译单元**：
+用的是 REPL 顶层语句语法，合法 Scala 2 编译单元装不下，
+所以 `build.sbt` 把它排除在 `sbt compile` 之外，只能由 `spark-shell -i` 解释执行。
+
 实测输出：
 
 ```text

@@ -150,6 +150,7 @@ spark-demos/
 │   ├── d5/SubmitLifecycle.scala    # 作业生命周期：Driver 在哪个进程
 │   ├── d6/StageCreation.scala      # Stage 是怎么造出来的
 │   ├── d7/ClosureCleaner.scala     # 闭包捕获什么、序列化在哪一级校验
+│   ├── d7/ReplProbe.scala          # d7 的 REPL 对照（spark-shell -i 跑，不参与编译）
 │   └── d8/StageCutRules.scala      # Stage 切分的判定规则与反例
 ├── src/main/resources/
 │   └── log4j2.properties           # 日志级别
@@ -177,6 +178,10 @@ spark-demos/
 | [`d8.StageCutRules`](src/main/scala/demos/d8/StageCutRules.scala) | Stage 切分的判定规则：分区数变了不等于有 shuffle |
 
 每个 demo 的完整输出与结论解读见 **[Demo 说明](docs/demos/README.md)**。
+
+`d7.ReplProbe` 是唯一的例外：它不是 sbt demo，而是 REPL 脚本 ——
+用 `spark-shell -i src/main/scala/demos/d7/ReplProbe.scala` 跑，
+跑法与输出见 [d7 文档](docs/demos/d7-ClosureCleaner.md#对照为什么在-spark-shell-里能跑)。
 
 ### 每个 demo 对应博客的哪一篇
 

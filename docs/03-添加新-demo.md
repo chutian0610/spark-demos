@@ -22,6 +22,11 @@
 
 `d0` 是诊断工具（`ClassSource`），不算教学 demo，但同样遵守上面的约定。
 
+一个例外是 **REPL 探针脚本**（比如 `d7/ReplProbe.scala`）：它用 REPL 顶层语句语法，
+不是合法的 Scala 2 编译单元，只能由 `spark-shell -i` 解释执行。
+这类文件照样放在对应 demo 的源码目录里（代码聚在一起），但在 `build.sbt` 里
+排除在编译之外 —— 否则 `sbt compile` 直接报错。
+
 ## 2. 骨架
 
 ```scala

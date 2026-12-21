@@ -52,3 +52,12 @@ javaOptions ++= {
 // 日志级别：让 demo 输出干净，只留 WARN 以上。
 // 注意属性名：log4j2 用 log4j2.configurationFile（log4j.configuration 是 1.x 的，不生效）
 javaOptions += "-Dlog4j2.configurationFile=log4j2.properties"
+
+// d7 的 REPL 探针（src/main/scala/demos/d7/ReplProbe.scala）用的是 REPL 顶层语句语法，
+// 不是合法的 Scala 2 编译单元 —— 只能由 `spark-shell -i` 解释执行。
+// 它跟 d7 的 demo 放在一起是为了让这一组代码聚在一处，但必须排除在编译之外，
+// 否则 `sbt compile` 会直接报错。
+Compile / unmanagedSources / excludeFilter :=
+  (Compile / unmanagedSources / excludeFilter).value || {
+    new SimpleFileFilter(_.getName == "ReplProbe.scala")
+  }

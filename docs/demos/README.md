@@ -14,6 +14,12 @@
 | [`d7.ClosureCleaner`](d7-ClosureCleaner.md) | 闭包捕获什么、序列化在哪一级校验 |
 | [`d8.StageCutRules`](d8-StageCutRules.md) | Stage 切分的判定规则与反例 |
 
+d7 还有一份 REPL 对照探针
+（[`d7.ReplProbe`](../../src/main/scala/demos/d7/ReplProbe.scala)）：
+它不是 sbt demo，而是用 `spark-shell -i` 解释执行的 REPL 脚本
+（顶层语句语法，`build.sbt` 把它排除在编译之外）。
+怎么跑、输出是什么，见 [d7-ClosureCleaner](d7-ClosureCleaner.md) 的「对照」一节。
+
 除 d5 外都用一条命令跑：
 
 ```bash

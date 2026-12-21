@@ -1,7 +1,13 @@
-// d7 的 REPL 对照脚本 —— 验证「为什么在 spark-shell 里能跑，打成 jar 就炸」。
+// d7 的 REPL 对照探针 —— 验证「为什么在 spark-shell 里能跑，打成 jar 就炸」。
+//
+// 注意：这是 **REPL 脚本**，不是编译单元。
+// 它用的是 REPL 顶层语句语法，合法 Scala 2 编译单元装不下，
+// 所以 build.sbt 把它排除在编译之外（见 build.sbt 里的 excludeFilter 注释）。
+// 文件放在 src/main/scala/demos/d7/ 下，是为了让 d7 的代码聚在一起，
+// 但它不会进 classpath，也不接受 `sbt compile` 的检查。
 //
 // 跑法（需要 Spark 发行版，在 spark-demos 之外的目录也能跑）：
-//   spark-shell --master 'local[1]' -i scripts/d7-repl-probe.scala
+//   spark-shell --master 'local[1]' -i src/main/scala/demos/d7/ReplProbe.scala
 //
 // 四个场景与 docs/demos/d7-ClosureCleaner.md 里的说明一一对应。
 
