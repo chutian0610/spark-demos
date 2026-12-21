@@ -32,3 +32,4 @@ jobs:
           sbt -batch "runMain demos.d3.DebugTarget"
           sbt -batch "runMain demos.d6.StageCreation"
           sbt -batch "runMain demos.d7.ClosureCleaner"
+          sbt -batch "runMain demos.d8.StageCutRules"

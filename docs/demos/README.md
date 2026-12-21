@@ -12,6 +12,7 @@
 | [`d5.SubmitLifecycle`](d5-SubmitLifecycle.md) | 作业生命周期：Driver 跑在哪个进程里 |
 | [`d6.StageCreation`](d6-StageCreation.md) | Stage 是怎么造出来的：切割线、父子顺序、复用 |
 | [`d7.ClosureCleaner`](d7-ClosureCleaner.md) | 闭包捕获什么、序列化在哪一级校验 |
+| [`d8.StageCutRules`](d8-StageCutRules.md) | Stage 切分的判定规则与反例 |
 
 除 d5 外都用一条命令跑：
 

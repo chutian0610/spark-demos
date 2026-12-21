@@ -9,7 +9,7 @@
 
 ## 特性
 
-- **八个可运行程序**：最小可运行 / Stage 切分观察 / Stage 产生过程 / 闭包清理 / 断点靶子 / Spark UI 导览 / 作业生命周期 / class 来源诊断
+- **九个可运行程序**：最小可运行 / Stage 切分观察 / Stage 产生过程 / Stage 切分判定 / 闭包清理 / 断点靶子 / Spark UI 导览 / 作业生命周期 / class 来源诊断
 - **输出干净**：log4j2 压到 WARN 只留结论；需要观察 Stage 时改用 `SparkListener` 精确捕获
 - **零环境摩擦**：JDK 17 所需的 `--add-opens` 已内置，不用自己配
 - **开箱可调试**：一条命令起 JDWP 端口，IDE 直接 attach，断点能命中 Spark 源码行
@@ -149,7 +149,8 @@ spark-demos/
 │   ├── d4/UiTour.scala             # Spark UI 导览
 │   ├── d5/SubmitLifecycle.scala    # 作业生命周期：Driver 在哪个进程
 │   ├── d6/StageCreation.scala      # Stage 是怎么造出来的
-│   └── d7/ClosureCleaner.scala     # 闭包捕获什么、序列化在哪一级校验
+│   ├── d7/ClosureCleaner.scala     # 闭包捕获什么、序列化在哪一级校验
+│   └── d8/StageCutRules.scala      # Stage 切分的判定规则与反例
 ├── src/main/resources/
 │   └── log4j2.properties           # 日志级别
 └── docs/                           # 见下方文档索引
@@ -173,6 +174,7 @@ spark-demos/
 | [`d5.SubmitLifecycle`](src/main/scala/demos/d5/SubmitLifecycle.scala) | 作业生命周期：Driver 跑在哪个进程里 |
 | [`d6.StageCreation`](src/main/scala/demos/d6/StageCreation.scala) | Stage 怎么造出来的：切割线、父子顺序、复用 |
 | [`d7.ClosureCleaner`](src/main/scala/demos/d7/ClosureCleaner.scala) | 闭包捕获什么：引用字段等于捕获整个对象、序列化在哪一级校验 |
+| [`d8.StageCutRules`](src/main/scala/demos/d8/StageCutRules.scala) | Stage 切分的判定规则：分区数变了不等于有 shuffle |
 
 每个 demo 的完整输出与结论解读见 **[Demo 说明](docs/demos/README.md)**。
 
