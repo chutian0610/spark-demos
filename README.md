@@ -151,7 +151,8 @@ spark-demos/
 │   ├── d6/StageCreation.scala      # Stage 是怎么造出来的
 │   ├── d7/ClosureCleaner.scala     # 闭包捕获什么、序列化在哪一级校验
 │   ├── d7/ReplProbe.scala          # d7 的 REPL 对照（spark-shell -i 跑，不参与编译）
-│   └── d8/StageCutRules.scala      # Stage 切分的判定规则与反例
+│   ├── d8/StageCutRules.scala      # Stage 切分的判定规则与反例
+│   └── d9/StageLifecycle.scala     # Stage 与 Task 的生命周期、attempt、失败重试
 ├── src/main/resources/
 │   └── log4j2.properties           # 日志级别
 └── docs/                           # 见下方文档索引
@@ -176,6 +177,7 @@ spark-demos/
 | [`d6.StageCreation`](src/main/scala/demos/d6/StageCreation.scala) | Stage 怎么造出来的：切割线、父子顺序、复用 |
 | [`d7.ClosureCleaner`](src/main/scala/demos/d7/ClosureCleaner.scala) | 闭包捕获什么：引用字段等于捕获整个对象、序列化在哪一级校验 |
 | [`d8.StageCutRules`](src/main/scala/demos/d8/StageCutRules.scala) | Stage 切分的判定规则：分区数变了不等于有 shuffle |
+| [`d9.StageLifecycle`](src/main/scala/demos/d9/StageLifecycle.scala) | Stage 与 Task 怎么活：三层嵌套、两种 attempt、失败时重跑什么 |
 
 每个 demo 的完整输出与结论解读见 **[Demo 说明](docs/demos/README.md)**。
 
@@ -200,6 +202,7 @@ spark-demos/
 | `d6.StageCreation` | [Job 是怎么来的](https://github.victorchu.info/posts/2026/12/c4bb4c7d/) | 第三章「Stage 是怎么来的」——切割线、父子顺序、复用与不重算 |
 | `d7.ClosureCleaner` | [Job 是怎么来的](https://github.victorchu.info/posts/2026/12/c4bb4c7d/) | 1.3「`clean(func)`」——闭包捕获的是值不是作用域、序列化在哪一级暴露 |
 | `d8.StageCutRules` | [Stage 是怎么切出来的](https://github.victorchu.info/posts/2026/12/49a596c4/) | Stage 切分的判定规则——「分区数变了就 shuffle」为什么是错的 |
+| `d9.StageLifecycle` | [Stage 与 Task 怎么活](https://github.victorchu.info/posts/2026/12/b50f7cab/) | 三层时间线、两种 attempt、失败时重跑什么——local 模式的重试上限是 1 |
 
 ## 四种跑法，怎么选
 
