@@ -1,0 +1,52 @@
+README.md
+  s_7a08b539b319ac::t_969f82c85e1fc8 154,180
+  s_7a08b539b319ac::t_e144b39b83746f 155
+  s_7a08b539b319ac::t_087717691bba78 205
+docs/demos/README.md
+  s_7a08b539b319ac::t_969f82c85e1fc8 16
+docs/demos/d9-StageLifecycle.md
+  s_7a08b539b319ac::t_d9890cfb8a9c3e 161
+  s_7a08b539b319ac::t_767e8bd2eeced0 1-160,162-164
+src/main/scala/demos/d9/StageLifecycle.scala
+  s_7a08b539b319ac::t_d8142998997b39 93
+  s_7a08b539b319ac::t_012947486947e8 5
+  s_7a08b539b319ac::t_a698f08062f7b6 26-30,61-62,65,73-86,108-109,119-144,149-150
+  s_7a08b539b319ac::t_3a2c0c83944c33 1-4,6-25,31-60,63-64,66-72,87-92,94-107,110-118,151-164,169-171,173-174
+  s_7a08b539b319ac::t_b027f8d5cc21ff 165-168,172
+  s_7a08b539b319ac::t_a924bc6f604163 145-148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "b79d3fb38832985dd68962e6329ddce94331f887",
+  "prompts": {},
+  "sessions": {
+    "s_7a08b539b319ac": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f2d-e305-7460-a8ca-bd459656448f",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  },
+  "trace_turns": {
+    "t_012947486947e8": 21,
+    "t_087717691bba78": 21,
+    "t_1bc334a3d8a818": 24,
+    "t_293316a0646c4b": 24,
+    "t_2cc37ce7d670af": 24,
+    "t_3a2c0c83944c33": 21,
+    "t_767e8bd2eeced0": 21,
+    "t_969f82c85e1fc8": 21,
+    "t_a698f08062f7b6": 21,
+    "t_a76e7c075da860": 24,
+    "t_a924bc6f604163": 21,
+    "t_b027f8d5cc21ff": 21,
+    "t_b8b43c4fd936e3": 24,
+    "t_d8142998997b39": 21,
+    "t_d8fd5764f08bac": 24,
+    "t_d9890cfb8a9c3e": 21,
+    "t_e144b39b83746f": 24
+  }
+}
