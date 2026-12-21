@@ -1,0 +1,33 @@
+src/main/scala/demos/d10/StageRetry.scala
+  s_7a08b539b319ac::t_d8fd5764f08bac 5,63,72
+  s_7a08b539b319ac::t_2cc37ce7d670af 8
+  s_7a08b539b319ac::t_1bc334a3d8a818 64-65
+  s_7a08b539b319ac::t_a76e7c075da860 91-105
+  s_7a08b539b319ac::t_293316a0646c4b 123-125
+  s_7a08b539b319ac::t_74f0076f6414fa 1-4,6-7,9-62,66-71,73-90,106-122,126-133
+docs/demos/README.md
+  s_7a08b539b319ac::t_e144b39b83746f 17
+README.md
+  s_7a08b539b319ac::t_e144b39b83746f 156,182,208
+  s_7a08b539b319ac::t_f027617b0d4cf9 155
+.github/workflows/ci.yml
+  s_7a08b539b319ac::t_969f82c85e1fc8 36
+docs/demos/d10-StageRetry.md
+  s_7a08b539b319ac::t_62f1173119fff2 1-134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "4007e439b4c3a8adcda11f5e93cb3941a2c9c022",
+  "prompts": {},
+  "sessions": {
+    "s_7a08b539b319ac": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f2d-e305-7460-a8ca-bd459656448f",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
