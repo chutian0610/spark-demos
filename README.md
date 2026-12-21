@@ -194,6 +194,7 @@ spark-demos/
 | `d5.SubmitLifecycle` | [作业生命周期](https://github.victorchu.info/posts/2026/12/71be9370/) | 整篇的实验基础——client 与 cluster 的 Driver 进程对照 |
 | `d6.StageCreation` | [Job 是怎么来的](https://github.victorchu.info/posts/2026/12/c4bb4c7d/) | 第三章「Stage 是怎么来的」——切割线、父子顺序、复用与不重算 |
 | `d7.ClosureCleaner` | [Job 是怎么来的](https://github.victorchu.info/posts/2026/12/c4bb4c7d/) | 1.3「`clean(func)`」——闭包捕获的是值不是作用域、序列化在哪一级暴露 |
+| `d8.StageCutRules` | [Stage 是怎么切出来的](https://github.victorchu.info/posts/2026/12/49a596c4/) | Stage 切分的判定规则——「分区数变了就 shuffle」为什么是错的 |
 
 ## 四种跑法，怎么选
 
