@@ -153,7 +153,8 @@ spark-demos/
 │   ├── d7/ReplProbe.scala          # d7 的 REPL 对照（spark-shell -i 跑，不参与编译）
 │   ├── d8/StageCutRules.scala      # Stage 切分的判定规则与反例
 │   ├── d9/StageLifecycle.scala     # Stage 与 Task 的生命周期、attempt、失败重试
-│   └── d10/StageRetry.scala       # Stage 级重试：FetchFailed 之后整个 Stage 重来
+│   ├── d10/StageRetry.scala       # Stage 级重试：FetchFailed 之后整个 Stage 重来
+│   └── d11/SchedulerTrace.scala   # DAGScheduler 的调度链路：决策日志 + 事件时间线
 ├── src/main/resources/
 │   └── log4j2.properties           # 日志级别
 └── docs/                           # 见下方文档索引
@@ -180,6 +181,7 @@ spark-demos/
 | [`d8.StageCutRules`](src/main/scala/demos/d8/StageCutRules.scala) | Stage 切分的判定规则：分区数变了不等于有 shuffle |
 | [`d9.StageLifecycle`](src/main/scala/demos/d9/StageLifecycle.scala) | Stage 与 Task 怎么活：三层嵌套、两种 attempt、失败时重跑什么 |
 | [`d10.StageRetry`](src/main/scala/demos/d10/StageRetry.scala) | Stage 级重试：杀掉一个 executor，触发 FetchFailed |
+| [`d11.SchedulerTrace`](src/main/scala/demos/d11/SchedulerTrace.scala) | DAGScheduler 的调度链路：决策日志、事件时间线、两个线程的实时栈 |
 
 每个 demo 的完整输出与结论解读见 **[Demo 说明](docs/demos/README.md)**。
 
@@ -206,6 +208,7 @@ spark-demos/
 | `d8.StageCutRules` | [Stage 是怎么切出来的](https://github.victorchu.info/posts/2026/12/49a596c4/) | Stage 切分的判定规则——「分区数变了就 shuffle」为什么是错的 |
 | `d9.StageLifecycle` | [Stage 与 Task 怎么活](https://github.victorchu.info/posts/2026/12/b50f7cab/) | 三层时间线、两种 attempt、失败时重跑什么——local 模式的重试上限是 1 |
 | `d10.StageRetry` | [Stage 与 Task 怎么活](https://github.victorchu.info/posts/2026/12/b50f7cab/) | 4.2「Stage 级重试」——FetchFailed 之后 Stage 的 attempt +1 |
+| `d11.SchedulerTrace` | [DAGScheduler 怎么调度](https://github.victorchu.info/posts/2026/12/63080123/) | 整篇的实验基础——DAGScheduler 的决策日志与事件时间线 |
 
 ## 四种跑法，怎么选
 

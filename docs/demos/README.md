@@ -15,6 +15,7 @@
 | [`d8.StageCutRules`](d8-StageCutRules.md) | Stage 切分的判定规则与反例 |
 | [`d9.StageLifecycle`](d9-StageLifecycle.md) | Stage 与 Task 的生命周期、attempt、失败重试 |
 | [`d10.StageRetry`](d10-StageRetry.md) | Stage 级重试：FetchFailed 之后整个 Stage 重来 |
+| [`d11.SchedulerTrace`](d11-SchedulerTrace.md) | DAGScheduler 的调度链路：决策日志、事件时间线、两个线程的实时栈 |
 
 d7 还有一份 REPL 对照探针
 （[`d7.ReplProbe`](../../src/main/scala/demos/d7/ReplProbe.scala)）：

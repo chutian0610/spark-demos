@@ -34,3 +34,4 @@ jobs:
           sbt -batch "runMain demos.d7.ClosureCleaner"
           sbt -batch "runMain demos.d8.StageCutRules"
           sbt -batch "runMain demos.d9.StageLifecycle"
+          sbt -batch "runMain demos.d11.SchedulerTrace"
