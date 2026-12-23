@@ -1,0 +1,36 @@
+src/main/scala/demos/d11/SchedulerTrace.scala
+  s_7a08b539b319ac::t_604dc91ea599af 1-145,147-236,240-325
+  s_7a08b539b319ac::t_2ad32c94078971 237-239
+  s_7a08b539b319ac::t_28327e0860fc6a 146
+docs/demos/README.md
+  s_7a08b539b319ac::t_6387a9cb290e36 18
+README.md
+  s_7a08b539b319ac::t_6387a9cb290e36 157,184,211
+  s_7a08b539b319ac::t_a03966cfeaa207 156
+docs/demos/d11-SchedulerTrace.md
+  s_7a08b539b319ac::t_abf2494a1672e0 88
+  s_7a08b539b319ac::t_1b6471acfa9495 3-20,22-87,92,97-147
+  s_7a08b539b319ac::t_e5a99eb6ad7c59 21
+  s_7a08b539b319ac::t_1230ba53bb75e9 1-2
+  s_7a08b539b319ac::t_39d1f58700aef5 89-91
+  s_7a08b539b319ac::t_be4679ef0f93b6 93-96
+  s_7a08b539b319ac::t_c86fca7b279359 148-149
+.github/workflows/ci.yml
+  s_7a08b539b319ac::t_a03966cfeaa207 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e956cd5a4d00314a233b40bddce9cb7a08290968",
+  "prompts": {},
+  "sessions": {
+    "s_7a08b539b319ac": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f2d-e305-7460-a8ca-bd459656448f",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
